@@ -332,3 +332,36 @@
   .theme-noir #servicii article { grid-template-columns: 1fr; }
   .theme-noir #servicii article > :first-child { aspect-ratio: 16/9; }
 }
+
+/* DIGITAL FLOW 2.0 — agency-only visual system. Demo tokens remain unchanged. */
+.df-studio {
+ --background: #101114; --foreground: #F5F5F7; --card: #17191e; --card-foreground: #F5F5F7;
+ --surface: #15171c; --primary: #8299ff; --primary-foreground: #fff;
+ --secondary: #20232A; --secondary-foreground: #F5F5F7;
+ --muted: #20232A; --muted-foreground: #a5adba; --accent: #232e51; --accent-foreground: #b8c6ff;
+ --border: #30343e; --input: #414652; --ring: #8299ff;
+ --gradient-gold: linear-gradient(#4169FF,#4169FF); --radius: .375rem;
+ --font-sans-app: "Inter", Arial, sans-serif; --font-display-app: "Space Grotesk", Arial, sans-serif; --font-brand-app: "Space Grotesk", Arial, sans-serif;
+ --nav-h: 3.75rem;
+ font-family: var(--font-sans-app); color-scheme: dark;
+}
+.df-studio h1,.df-studio h2,.df-studio h3 {font-family:var(--font-display-app);font-weight:600;letter-spacing:-.045em;}
+.df-studio h1 {line-height:1.04;}
+.df-studio .italic {font-style:normal;}
+.df-studio .text-gold {background:none;color:#F5F5F7;}
+.df-studio .bg-gold {background:#4169FF;color:white;}
+.df-studio .shadow-elegant {box-shadow:none;}
+.df-studio main section {scroll-margin-top:5rem;}
+.df-studio .df-editorial-list article {border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;padding:1.75rem 0;}
+.df-studio .df-portfolio article {border:0;border-radius:0;background:transparent;}
+.df-studio .df-portfolio article > div:last-child {padding-inline:0;}
+.df-studio .df-portfolio article a {width:fit-content;}
+.df-studio .df-contact input,.df-studio .df-contact textarea {border:0;border-bottom:1px solid var(--input);border-radius:0;background:transparent;padding-inline:0;}
+.df-studio .df-contact input:focus,.df-studio .df-contact textarea:focus {border-bottom-color:var(--ring);}
+.df-studio .df-contact input:focus-visible,.df-studio .df-contact textarea:focus-visible {outline:2px solid var(--ring);outline-offset:3px;}
+.df-studio .animate-rise {animation-duration:.45s;}
+@media (min-width:768px) {
+ .df-studio .df-editorial-list article {display:grid;grid-template-columns: minmax(100px,.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem;align-items:start;}
+ .df-studio .df-editorial-list article > * {margin-top:0;}
+}
+@media (prefers-reduced-motion:reduce){.df-studio .animate-rise{animation:none;}}
