@@ -13,7 +13,7 @@ const [selected,setSelected]=useState<string>(c.items[0][0]);
 const [expanded,setExpanded]=useState<string>("");
 const filtered=c.items.filter(x=>(group==="Toate"||x[1]===group)&&x[2]<=Number(budget));
 return <div style={{background:c.bg,color:c.fg,fontFamily:c.font}} className="min-h-screen pb-24">
-<header className="flex flex-wrap items-center justify-between gap-5 border-b border-current/20 px-6 py-6 md:px-12"><a href="#top" className="text-xl font-bold tracking-widest">{c.name}</a><nav className="flex flex-wrap gap-5 text-sm"><a href="#catalog">Proprietăți</a><a href="#story">Despre</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav></header>
+<header className="sticky top-0 z-40 bg-[#f4f6f8] border-b border-[#142b43]/20"><div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-12"><a href="#top" className="text-xl font-bold tracking-widest">△ ATLAS ESTATE</a><a href="#contact" className="border border-current px-4 py-2 text-sm">Solicită vizionare</a></div><nav aria-label="Navigare Atlas" className="flex overflow-x-auto gap-8 whitespace-nowrap px-6 md:px-12 py-3 bg-[#142b43] text-white text-sm"><a href="#catalog">Proprietăți</a><a href="#story">Consultanță</a><a href="#gallery">Inspirație</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
 <section className="flex flex-col-reverse">
 <SmartImage src={photo(c.hero)} alt={c.name+" – imagine ilustrativă"} fallbackLabel={c.name} className="h-[45vh] md:h-[60vh]"/>
