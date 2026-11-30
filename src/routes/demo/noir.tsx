@@ -5,6 +5,8 @@ import { DemoLeadForm } from "@/components/demo/DemoLeadForm";
 import { pageHead } from "@/lib/seo";
 import { noirPhotos as p } from "@/data/photos";
 
+const nav = [{"href":"#servicii","label":"Servicii"},{"href":"#pachete","label":"Pachete"},{"href":"#galerie","label":"Galerie"},{"href":"#proces","label":"Proces"},{"href":"#programare","label":"Programare"}] as const;
+
 export const Route = createFileRoute("/demo/noir")({
   head: () =>
     pageHead(
