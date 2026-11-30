@@ -18,12 +18,11 @@ function Index() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <Container className="grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
-          <div className="order-2 animate-rise lg:order-1">
-            <Eyebrow>Web design • Strategie • Prezență online</Eyebrow>
+        <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-28">
+          <div className="animate-rise">
+            <Eyebrow>Independent digital studio / România</Eyebrow>
             <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-balance sm:text-6xl xl:text-7xl">
-              Construim site-uri care{" "}
-              <em className="font-display font-medium text-primary italic">aduc rezultate.</em>
+              Construim.<br />Transformăm.<br /><span className="text-primary">Evoluăm.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Transformăm ideile și afacerile în experiențe digitale memorabile. Design modern,
@@ -38,12 +37,13 @@ function Index() {
               </Link>
             </div>
           </div>
-          <div className="relative order-1 lg:order-2">
+          <div className="relative ">
             <SmartImage
               src={dfPhotos.heroWorkspace}
               alt="Spațiu de lucru pentru web design"
               priority
-              className="aspect-[4/3] rounded-lg shadow-elegant lg:aspect-[4/5]"
+              className="aspect-[4/3] lg:aspect-[4/5]"
+              imgClassName="grayscale"
             />
             <span className="absolute bottom-4 left-4 rounded-sm bg-background/85 px-4 py-3 text-[0.65rem] font-semibold tracking-[0.16em] backdrop-blur sm:text-xs">
               IDEI BUNE. EXPERIENȚE DIGITALE MAI BUNE.
@@ -68,7 +68,7 @@ function Index() {
               Toate serviciile <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="mt-10 df-editorial-list">
             {services.map((s) => (
               <article key={s.title} className="rounded-lg border border-border bg-card p-6 sm:p-7">
                 <Eyebrow>{s.eyebrow}</Eyebrow>
@@ -144,8 +144,8 @@ function Index() {
               Despre noi
             </Link>
           </div>
-          <div className="rounded-lg border border-primary/40 bg-card p-7 sm:p-10">
-            <h2 className="font-display text-3xl font-medium italic sm:text-4xl">
+          <div className="border-t border-border pt-8">
+            <h2 className="font-display text-3xl font-medium sm:text-4xl">
               Ai o idee? Hai să-i dăm formă.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
