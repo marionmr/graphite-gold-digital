@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Info } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, Info } from "lucide-react";
 import { PackageCard } from "@/components/site/PackageCard";
 import { Container, PageIntro } from "@/components/site/ui";
 import { marketingPackages } from "@/data/site";
@@ -17,6 +17,11 @@ export const Route = createFileRoute("/marketing")({
 function MarketingPage() {
   return (
     <>
+      <Container className="pt-6">
+        <Link to="/preturi" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4">
+          <ArrowLeft className="size-4" aria-hidden /> Înapoi la prețuri
+        </Link>
+      </Container>
       <PageIntro eyebrow="Creștere și vizibilitate" title="Facem afacerea ta mai vizibilă.">
         Un website bun este doar începutul. Te ajutăm să îți promovezi afacerea online, să ajungi la
         oameni noi și să îți construiești o prezență mai puternică pe platformele potrivite.
