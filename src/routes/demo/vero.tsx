@@ -5,6 +5,8 @@ import { DemoLeadForm } from "@/components/demo/DemoLeadForm";
 import { pageHead } from "@/lib/seo";
 import { veroPhotos as p } from "@/data/photos";
 
+const nav = [{"href":"#meniu","label":"Meniu"},{"href":"#galerie","label":"Galerie"},{"href":"#poveste","label":"Povestea"},{"href":"#rezervari","label":"Rezervări"}] as const;
+
 export const Route = createFileRoute("/demo/vero")({
   head: () =>
     pageHead(
