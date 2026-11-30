@@ -114,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Jost:wght@300;400;500;600&family=Karla:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Sora:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Karla:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Sora:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -164,7 +164,7 @@ function SiteChrome({ children }: { children: ReactNode }) {
         <Link
           to="/portofoliu"
           aria-label="Înapoi la portofoliul DIGITAL FLOW"
-          className="fixed bottom-4 left-4 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C8A96B] bg-[#111216] px-4 py-2.5 text-xs font-semibold text-[#F4DFAB] shadow-lg transition-colors hover:bg-[#29251E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96B]"
+          className="fixed bottom-4 left-4 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-[#4169FF] bg-[#111216] px-4 py-2.5 text-xs font-semibold text-[#F5F5F7] shadow-lg transition-colors hover:bg-[#20232A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4169FF]"
           style={{ marginBottom: demo === "vero" ? "calc(64px + env(safe-area-inset-bottom, 0px))" : "env(safe-area-inset-bottom, 0px)" }}
         >
           <span aria-hidden="true">←</span> Înapoi la DIGITAL FLOW
@@ -178,7 +178,7 @@ function SiteChrome({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="pb-nav flex min-h-dvh flex-col bg-background font-sans text-foreground">
+    <div className="df-studio pb-nav flex min-h-dvh flex-col bg-background font-sans text-foreground">
       <a
         href="#continut"
         className="sr-only z-[60] rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
