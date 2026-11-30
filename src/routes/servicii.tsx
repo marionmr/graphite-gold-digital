@@ -39,7 +39,7 @@ function ServicesPage() {
       </PageIntro>
 
       <section className="py-16 sm:py-20">
-        <Container className="grid gap-4 md:grid-cols-3">
+        <Container className="df-editorial-list">
           {services.map((s, i) => {
             const Icon = icons[i] ?? Code2;
             return (
@@ -50,8 +50,7 @@ function ServicesPage() {
                 <span className="grid size-12 place-items-center rounded-md bg-accent text-accent-foreground">
                   <Icon className="size-6" aria-hidden />
                 </span>
-                <Eyebrow className="mt-8">{s.eyebrow}</Eyebrow>
-                <h2 className="mt-3 text-2xl font-bold">{s.title}</h2>
+                <div><Eyebrow>{s.eyebrow}</Eyebrow><h2 className="mt-3 text-2xl font-bold">{s.title}</h2></div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </article>
             );
@@ -64,7 +63,7 @@ function ServicesPage() {
           <SmartImage
             src={dfPhotos.designProcess}
             alt="Schițe de interfață pentru un website"
-            className="aspect-[4/3] rounded-lg"
+            className="aspect-[4/3]"
           />
           <div>
             <Eyebrow>Cum lucrăm</Eyebrow>
@@ -85,7 +84,7 @@ function ServicesPage() {
       </section>
 
       <section className="py-16 sm:py-20">
-        <Container className="flex flex-col items-start justify-between gap-6 rounded-lg border border-border bg-card p-7 sm:p-10 md:flex-row md:items-center">
+        <Container className="flex flex-col items-start justify-between gap-6 border-t border-border pt-8 md:flex-row md:items-center">
           <div>
             <h2 className="text-2xl font-extrabold sm:text-3xl">Vrei și promovare online?</h2>
             <p className="mt-2 text-muted-foreground">
