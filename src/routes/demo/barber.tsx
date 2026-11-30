@@ -8,12 +8,11 @@ const photo=(id:string)=>"https://images.unsplash.com/photo-"+id+"?auto=format&f
 const price=(n:number)=>n.toLocaleString("ro-RO")+" lei";
 function Demo(){
 const [group,setGroup]=useState("Toate");
-const [budget,setBudget]=useState("500000");
 const [selected,setSelected]=useState<string>(c.items[0][0]);
 const [expanded,setExpanded]=useState<string>("");
 const filtered=c.items.filter(x=>(group==="Toate"||x[1]===group));
 return <div style={{background:c.bg,color:c.fg,fontFamily:c.font}} className="min-h-screen pb-24">
-<header className="flex flex-wrap items-center justify-between gap-5 border-b border-current/20 px-6 py-6 md:px-12"><a href="#top" className="text-xl font-bold tracking-widest">{c.name}</a><nav className="flex flex-wrap gap-5 text-sm"><a href="#catalog">Servicii</a><a href="#story">Despre</a><a href="#gallery">Galerie</a><a href="#contact">Contact</a></nav></header>
+<header className="relative z-40 flex items-center justify-between px-6 py-6 border-b border-white/20"><a href="#top" className="text-xl font-bold tracking-widest">{c.name}</a><details className="group"><summary className="cursor-pointer list-none border border-current px-4 py-3">MENIU ☰</summary><nav aria-label="Navigare Barber" className="absolute right-0 top-full w-full sm:w-80 bg-[#211b19] p-8 grid gap-5 text-2xl shadow-xl"><a href="#catalog">01. Servicii</a><a href="#story">02. Poveste</a><a href="#gallery">03. Galerie</a><a href="#contact">04. Rezervă</a></nav></details></header>
 <main id="top">
 <section className="relative flex min-h-[72vh] items-end">
 <SmartImage src={photo(c.hero)} alt={c.name+" – imagine ilustrativă"} fallbackLabel={c.name} className="absolute inset-0 h-full w-full opacity-40"/>
