@@ -42,12 +42,18 @@ function PricingPage() {
                   className="flex h-full flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/60"
                 >
                   <span className="text-xs font-extrabold tracking-[0.1em]">{p.name}</span>
-                  <span className="mt-2 text-xl font-extrabold text-primary">{p.price} <span className="text-xs font-normal text-muted-foreground">{p.unit}</span></span>
+                  <span className="mt-2 text-xl font-extrabold text-primary">
+                    {p.price}{" "}
+                    <span className="text-xs font-normal text-muted-foreground">{p.unit}</span>
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <Link to="/marketing" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+          <Link
+            to="/marketing"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+          >
             Detalii despre marketing <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </Container>

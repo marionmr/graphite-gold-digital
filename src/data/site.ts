@@ -46,7 +46,12 @@ export const websitePackages: PricePackage[] = [
     price: "199",
     unit: "lei / lună",
     description: "Pentru cei care vor să își păstreze website-ul actualizat.",
-    features: ["Mentenanță website", "Modificări mici de conținut", "Verificări tehnice", "Suport de bază"],
+    features: [
+      "Mentenanță website",
+      "Modificări mici de conținut",
+      "Verificări tehnice",
+      "Suport de bază",
+    ],
     formValue: "Website - CARE",
     cta: "Alege CARE",
   },
@@ -124,7 +129,8 @@ export const marketingPackages: PricePackage[] = [
     name: "GOOGLE BUSINESS PROFILE",
     price: "149",
     unit: "lei / o singură dată",
-    description: "Pentru afacerile locale care vor să fie mai ușor de găsit în Google Maps și Search.",
+    description:
+      "Pentru afacerile locale care vor să fie mai ușor de găsit în Google Maps și Search.",
     features: [
       "Crearea sau optimizarea profilului",
       "Adăugarea informațiilor afacerii",

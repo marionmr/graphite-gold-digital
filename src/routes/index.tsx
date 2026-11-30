@@ -26,8 +26,8 @@ function Index() {
               <em className="font-display font-medium text-primary italic">aduc rezultate.</em>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Transformăm ideile și afacerile în experiențe digitale memorabile. Design modern, navigare intuitivă și o
-              prezență online care inspiră încredere.
+              Transformăm ideile și afacerile în experiențe digitale memorabile. Design modern,
+              navigare intuitivă și o prezență online care inspiră încredere.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/portofoliu" className={btnPrimary}>
@@ -61,7 +61,10 @@ function Index() {
                 Servicii digitale pentru afacerea ta.
               </h2>
             </div>
-            <Link to="/servicii" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            <Link
+              to="/servicii"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
               Toate serviciile <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>
@@ -99,10 +102,15 @@ function Index() {
                 />
                 <div className="flex items-center justify-between gap-4 p-5">
                   <div className="min-w-0">
-                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-primary">{d.category}</p>
+                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-primary">
+                      {d.category}
+                    </p>
                     <h3 className="mt-1 truncate text-lg font-bold">{d.name}</h3>
                   </div>
-                  <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />
+                  <ArrowUpRight
+                    className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
+                    aria-hidden
+                  />
                 </div>
               </Link>
             ))}
@@ -119,7 +127,10 @@ function Index() {
                 Alege pachetul potrivit afacerii tale.
               </h2>
             </div>
-            <Link to="/preturi" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            <Link
+              to="/preturi"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
               Vezi detaliile pachetelor <ArrowUpRight className="size-4" aria-hidden />
             </Link>
           </div>
@@ -172,10 +183,12 @@ function Index() {
             </Link>
           </div>
           <div className="rounded-lg border border-primary/40 bg-card p-7 sm:p-10">
-            <h2 className="font-display text-3xl font-medium italic sm:text-4xl">Ai o idee? Hai să-i dăm formă.</h2>
+            <h2 className="font-display text-3xl font-medium italic sm:text-4xl">
+              Ai o idee? Hai să-i dăm formă.
+            </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Ai nevoie de un website, de promovare online sau de ambele? Spune-ne ce ai în minte și discutăm despre
-              proiectul tău.
+              Ai nevoie de un website, de promovare online sau de ambele? Spune-ne ce ai în minte și
+              discutăm despre proiectul tău.
             </p>
             <Link to="/contact" className={btnPrimary + " mt-7"}>
               Trimite o cerere de ofertă

@@ -18,7 +18,9 @@ export function PackageCard({ pkg }: { pkg: PricePackage }) {
           Recomandat
         </span>
       ) : null}
-      <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-primary">{pkg.eyebrow}</p>
+      <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-primary">
+        {pkg.eyebrow}
+      </p>
       <h3 className="mt-2 text-lg font-extrabold tracking-[0.12em]">{pkg.name}</h3>
       <p className="mt-4 flex flex-wrap items-baseline gap-x-2">
         <span className="text-gold text-4xl font-extrabold">{pkg.price}</span>

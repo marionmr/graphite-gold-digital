@@ -23,9 +23,16 @@ export function SiteFooter() {
           </p>
           <p className="text-sm text-muted-foreground">WhatsApp: {WHATSAPP_DISPLAY}</p>
         </div>
-        <nav aria-label="Toate paginile" className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4">
+        <nav
+          aria-label="Toate paginile"
+          className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4"
+        >
           {links.map((l) => (
-            <Link key={l.to} to={l.to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-primary">
+            <Link
+              key={l.to}
+              to={l.to}
+              className="py-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+            >
               {l.label}
             </Link>
           ))}

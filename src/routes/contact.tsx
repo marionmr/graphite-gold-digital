@@ -8,7 +8,8 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   validateSearch: (s: Record<string, unknown>): { pachet?: string } =>
     typeof s["pachet"] === "string" ? { pachet: s["pachet"] } : {},
-  head: () => pageHead("Contact | DIGITAL FLOW", "Ai o idee? Hai să-i dăm formă. Cere o ofertă pe WhatsApp."),
+  head: () =>
+    pageHead("Contact | DIGITAL FLOW", "Ai o idee? Hai să-i dăm formă. Cere o ofertă pe WhatsApp."),
   component: ContactPage,
 });
 
@@ -43,8 +44,8 @@ function ContactPage() {
             Ai o idee? Hai să-i dăm formă.
           </h1>
           <p className="mt-5 text-muted-foreground">
-            Ai nevoie de un website, de promovare online sau de ambele? Spune-ne ce ai în minte și discutăm despre
-            proiectul tău.
+            Ai nevoie de un website, de promovare online sau de ambele? Spune-ne ce ai în minte și
+            discutăm despre proiectul tău.
           </p>
           <a
             href={whatsappUrl(DEFAULT_WHATSAPP_TEXT)}
@@ -59,20 +60,28 @@ function ContactPage() {
         <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
           <h2 className="text-xl font-bold">Trimite o cerere de ofertă</h2>
           <form onSubmit={onSubmit} className="mt-6 grid gap-4" key={pachet ?? ""}>
-            <label className="grid gap-1.5 text-sm">Numele tău
+            <label className="grid gap-1.5 text-sm">
+              Numele tău
               <input name="name" required className={field} autoComplete="name" />
             </label>
-            <label className="grid gap-1.5 text-sm">Adresa de e-mail (opțional)
+            <label className="grid gap-1.5 text-sm">
+              Adresa de e-mail (opțional)
               <input name="email" type="email" className={field} autoComplete="email" />
             </label>
-            <label className="grid gap-1.5 text-sm">Serviciul sau pachetul dorit
+            <label className="grid gap-1.5 text-sm">
+              Serviciul sau pachetul dorit
               <input name="package" defaultValue={pachet ?? ""} className={field} />
             </label>
-            <label className="grid gap-1.5 text-sm">Povestește-ne pe scurt despre proiectul tău
+            <label className="grid gap-1.5 text-sm">
+              Povestește-ne pe scurt despre proiectul tău
               <textarea name="details" rows={4} required className={field} />
             </label>
-            <button type="submit" className={btnPrimary}>Trimite cererea pe WhatsApp</button>
-            <p className="text-xs leading-relaxed text-muted-foreground" aria-live="polite">{note}</p>
+            <button type="submit" className={btnPrimary}>
+              Trimite cererea pe WhatsApp
+            </button>
+            <p className="text-xs leading-relaxed text-muted-foreground" aria-live="polite">
+              {note}
+            </p>
           </form>
         </div>
       </Container>

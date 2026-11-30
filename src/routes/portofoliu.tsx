@@ -23,7 +23,10 @@ function PortfolioPage() {
       <section className="py-16 sm:py-20">
         <Container className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {demos.map((d) => (
-            <article key={d.slug} className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card">
+            <article
+              key={d.slug}
+              className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card"
+            >
               <SmartImage
                 src={d.image}
                 alt={d.alt}
@@ -32,9 +35,13 @@ function PortfolioPage() {
                 imgClassName="transition-transform duration-700 group-hover:scale-105"
               />
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-primary">{d.category}</p>
+                <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-primary">
+                  {d.category}
+                </p>
                 <h2 className="mt-2 text-2xl font-bold">{d.name}</h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{d.text}</p>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {d.text}
+                </p>
                 <Link to={d.to} className={btnPrimary + " mt-6 w-full"} data-open={d.slug}>
                   Vezi demo-ul <ArrowRight className="size-4" aria-hidden />
                 </Link>
@@ -44,7 +51,8 @@ function PortfolioPage() {
         </Container>
         <Container>
           <p className="mt-8 text-xs text-muted-foreground">
-            Proiectele sunt concepte demonstrative realizate de DIGITAL FLOW, nu website-uri ale unor afaceri reale.
+            Proiectele sunt concepte demonstrative realizate de DIGITAL FLOW, nu website-uri ale
+            unor afaceri reale.
           </p>
         </Container>
       </section>

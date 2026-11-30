@@ -7,7 +7,11 @@ export function Container({ children, className }: { children: ReactNode; classN
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <p className={cn("text-[0.7rem] font-bold uppercase tracking-[0.28em] text-primary", className)}>{children}</p>
+    <p
+      className={cn("text-[0.7rem] font-bold uppercase tracking-[0.28em] text-primary", className)}
+    >
+      {children}
+    </p>
   );
 }
 
@@ -28,7 +32,11 @@ export function PageIntro({
           <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {title}
           </h1>
-          {children ? <div className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{children}</div> : null}
+          {children ? (
+            <div className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {children}
+            </div>
+          ) : null}
         </div>
       </Container>
     </section>
