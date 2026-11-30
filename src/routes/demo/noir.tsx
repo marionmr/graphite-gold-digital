@@ -14,13 +14,6 @@ export const Route = createFileRoute("/demo/noir")({
   component: NoirDemo,
 });
 
-const nav = [
-  { href: "#servicii", label: "Servicii" },
-  { href: "#pachete", label: "Pachete" },
-  { href: "#galerie", label: "Galerie" },
-  { href: "#proces", label: "Proces" },
-  { href: "#programare", label: "Programare" },
-] as const;
 
 const services = [
   {
@@ -104,35 +97,9 @@ const process = [
 
 function NoirDemo() {
   return (
-    <div className="theme-noir min-h-dvh bg-background font-sans text-foreground">
+    <div className="theme-noir lg:pl-56 min-h-dvh bg-background font-sans text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
-          <a href="#top" className="font-brand text-base font-bold tracking-[0.3em] sm:text-lg">
-            NOIR<span className="text-primary">.</span>
-          </a>
-          <nav
-            aria-label="Navigare NOIR"
-            className="hidden items-center gap-6 text-xs font-semibold tracking-[0.14em] uppercase md:flex"
-          >
-            {nav.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="#programare"
-            className="inline-flex min-h-10 items-center rounded-md bg-primary px-4 text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground hover:brightness-110"
-          >
-            Programare
-          </a>
-        </div>
-      </header>
+      <header className="sticky top-0 z-40 bg-[#111318] text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-56 lg:border-r lg:border-white/15"><div className="flex items-center justify-between p-5 lg:h-full lg:flex-col lg:items-start lg:justify-start lg:gap-12"><a href="#top" className="font-brand text-xl tracking-widest">NOIR.</a><nav aria-label="Navigare NOIR" className="hidden lg:grid gap-2 w-full"><a href="#servicii" className="block px-3 py-3 hover:underline">01 / Servicii</a><a href="#pachete" className="block px-3 py-3 hover:underline">02 / Pachete</a><a href="#galerie" className="block px-3 py-3 hover:underline">03 / Galerie</a><a href="#proces" className="block px-3 py-3 hover:underline">04 / Proces</a><a href="#programare" className="block px-3 py-3 hover:underline">05 / Programare</a></nav><details className="lg:hidden"><summary className="cursor-pointer">Meniu ☰</summary><nav className="absolute right-0 top-full bg-[#111318] p-4"><a href="#servicii" className="block px-3 py-3 hover:underline">Servicii</a><a href="#pachete" className="block px-3 py-3 hover:underline">Pachete</a><a href="#galerie" className="block px-3 py-3 hover:underline">Galerie</a><a href="#proces" className="block px-3 py-3 hover:underline">Proces</a><a href="#programare" className="block px-3 py-3 hover:underline">Programare</a></nav></details></div></header>
 
       <main id="top">
         {/* Hero */}
