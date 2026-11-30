@@ -114,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Jost:wght@300;400;500;600&family=Karla:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Sora:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Jost:wght@300;400;500;600&family=Karla:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Sora:wght@300;400;500;600&display=swap",
       },
     ],
   }),
@@ -154,7 +154,7 @@ function RootComponent() {
 /** DIGITAL FLOW header, bottom bar and footer; demo sites bring their own and keep only WhatsApp. */
 function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const demo = /^\/demo\/(noir|aurelia|vero)/.exec(pathname)?.[1];
+  const demo = /^\/demo\/(noir|aurelia|vero|barber|origin|atlas)/.exec(pathname)?.[1];
 
   if (demo) {
     const name = demo.toUpperCase();
