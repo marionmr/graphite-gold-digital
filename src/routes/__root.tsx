@@ -165,12 +165,12 @@ function SiteChrome({ children }: { children: ReactNode }) {
           to="/portofoliu"
           aria-label="Înapoi la portofoliul DIGITAL FLOW"
           className="fixed bottom-4 left-4 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-[#C8A96B] bg-[#111216] px-4 py-2.5 text-xs font-semibold text-[#F4DFAB] shadow-lg transition-colors hover:bg-[#29251E] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8A96B]"
-          style={{ marginBottom: "env(safe-area-inset-bottom, 0px)" }}
+          style={{ marginBottom: demo === "vero" ? "calc(64px + env(safe-area-inset-bottom, 0px))" : "env(safe-area-inset-bottom, 0px)" }}
         >
           <span aria-hidden="true">←</span> Înapoi la DIGITAL FLOW
         </Link>
         <WhatsAppFab
-          aboveNav={false}
+          aboveNav={demo === "vero"}
           text={`Bună! Am văzut demo-ul ${name} pe site-ul DIGITAL FLOW și aș vrea un website asemănător.`}
         />
       </>
