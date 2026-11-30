@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Info } from "lucide-react";
 import { PackageCard } from "@/components/site/PackageCard";
 import { Container, PageIntro } from "@/components/site/ui";
 import { marketingPackages, websitePackages } from "@/data/site";
@@ -8,7 +8,7 @@ import { pageHead } from "@/lib/seo";
 export const Route = createFileRoute("/preturi")({
   head: () =>
     pageHead(
-      "Prețuri website | DIGITAL FLOW",
+      "Prețuri website și marketing | DIGITAL FLOW",
       "Pachete website START 699 lei, BUSINESS 999 lei și mentenanță CARE 199 lei/lună.",
     ),
   component: PricingPage,
@@ -34,28 +34,18 @@ function PricingPage() {
         <Container>
           <h2 className="text-2xl font-extrabold sm:text-3xl">Pachete de marketing</h2>
           <p className="mt-2 text-muted-foreground">Bugetul reclamelor nu este inclus în preț.</p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {marketingPackages.map((p) => (
-              <li key={p.name}>
-                <Link
-                  to="/marketing"
-                  className="flex h-full flex-col border-t border-border py-4 transition-colors hover:border-primary/60"
-                >
-                  <span className="text-xs font-extrabold tracking-[0.1em]">{p.name}</span>
-                  <span className="mt-2 text-xl font-extrabold text-primary">
-                    {p.price}{" "}
-                    <span className="text-xs font-normal text-muted-foreground">{p.unit}</span>
-                  </span>
-                </Link>
-              </li>
+              <PackageCard key={p.name} pkg={p} />
             ))}
-          </ul>
-          <Link
-            to="/marketing"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-          >
-            Detalii despre marketing <ArrowUpRight className="size-4" aria-hidden />
-          </Link>
+          </div>
+          <div className="mt-10 flex gap-3 border-t border-border pt-6">
+            <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+            <div className="text-sm leading-relaxed text-muted-foreground">
+              <p className="font-semibold text-foreground">Bugetul publicitar se achită separat.</p>
+              <p className="mt-2">Prețurile reprezintă costul serviciilor DIGITAL FLOW. Bugetul reclamelor se stabilește împreună cu clientul și se achită direct către platformele publicitare. Rezultatele depind de buget, concurență, ofertă și public.</p>
+            </div>
+          </div>
         </Container>
       </section>
     </>
