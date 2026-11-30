@@ -341,12 +341,12 @@
  --muted: #20232A; --muted-foreground: #a5adba; --accent: #232e51; --accent-foreground: #b8c6ff;
  --border: #30343e; --input: #414652; --ring: #8299ff;
  --gradient-gold: linear-gradient(#4169FF,#4169FF); --radius: .375rem;
- --font-sans-app: "Inter", Arial, sans-serif; --font-display-app: "Space Grotesk", Arial, sans-serif; --font-brand-app: "Space Grotesk", Arial, sans-serif;
+ --font-sans-app: "Inter", Arial, sans-serif; --font-display-app: "Inter", Arial, sans-serif; --font-brand-app: "Inter", Arial, sans-serif;
  --nav-h: 3.75rem;
  font-family: var(--font-sans-app); color-scheme: dark;
 }
-.df-studio h1,.df-studio h2,.df-studio h3 {font-family:var(--font-display-app);font-weight:600;letter-spacing:-.045em;}
-.df-studio h1 {line-height:1.04;}
+.df-studio h1,.df-studio h2,.df-studio h3 {font-family:var(--font-display-app);font-weight:600;letter-spacing:-.028em;}
+.df-studio h1 {line-height:1.12;}
 .df-studio .italic {font-style:normal;}
 .df-studio .text-gold {background:none;color:#F5F5F7;}
 .df-studio .bg-gold {background:#4169FF;color:white;}
