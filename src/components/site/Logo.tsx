@@ -5,9 +5,9 @@ export function Logo() {
     <Link
       to="/"
       aria-label="DIGITAL FLOW – Acasă"
-      className="font-brand text-lg font-extrabold tracking-[0.28em] text-foreground sm:text-xl"
+      className="font-brand text-xl font-bold tracking-[-0.06em] text-foreground sm:text-xl"
     >
-      DIGITAL<span className="text-primary">FLOW</span>
+      digitalflow<span className="text-primary">.</span>
     </Link>
   );
 }
