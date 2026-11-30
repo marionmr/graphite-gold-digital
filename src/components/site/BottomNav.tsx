@@ -22,9 +22,9 @@ export function BottomNav() {
             <Link
               to={to}
               activeOptions={{ exact }}
-              className="group flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-[0.7rem] font-semibold tracking-wide text-muted-foreground transition-colors hover:text-foreground sm:text-xs lg:flex-row lg:gap-2.5 lg:text-sm"
+              className="group flex flex-1 flex-col items-center justify-center gap-1 rounded-none text-[0.7rem] font-medium text-muted-foreground transition-colors hover:text-foreground sm:text-xs lg:flex-row lg:gap-2.5 lg:text-sm"
               activeProps={{
-                className: "text-primary hover:text-primary",
+                className: "text-foreground hover:text-primary",
                 "aria-current": "page",
               }}
             >
@@ -32,11 +32,11 @@ export function BottomNav() {
                 <>
                   <span
                     className={
-                      "grid h-8 w-12 place-items-center rounded-full transition-colors lg:h-10 lg:w-10 " +
-                      (isActive ? "bg-accent" : "group-hover:bg-secondary")
+                      "grid h-7 w-10 place-items-center rounded-md transition-colors lg:h-10 lg:w-10 " +
+                      (isActive ? "bg-transparent" : "group-hover:bg-secondary")
                     }
                   >
-                    <Icon className="size-5" aria-hidden strokeWidth={isActive ? 2.2 : 1.7} />
+                    <Icon className="size-5" aria-hidden strokeWidth={isActive ? 2.2 : 1.5} />
                   </span>
                   <span>{label}</span>
                 </>
