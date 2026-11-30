@@ -19,6 +19,9 @@ import { Route as ServiciiRouteImport } from './routes/servicii'
 import { Route as DemoAureliaRouteImport } from './routes/demo/aurelia'
 import { Route as DemoNoirRouteImport } from './routes/demo/noir'
 import { Route as DemoVeroRouteImport } from './routes/demo/vero'
+import { Route as DemoAtlasRouteImport } from './routes/demo/atlas'
+import { Route as DemoOriginRouteImport } from './routes/demo/origin'
+import { Route as DemoBarberRouteImport } from './routes/demo/barber'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +73,21 @@ const DemoVeroRoute = DemoVeroRouteImport.update({
   path: '/demo/vero',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoAtlasRoute = DemoAtlasRouteImport.update({
+  id: '/demo/atlas',
+  path: '/demo/atlas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoOriginRoute = DemoOriginRouteImport.update({
+  id: '/demo/origin',
+  path: '/demo/origin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoBarberRoute = DemoBarberRouteImport.update({
+  id: '/demo/barber',
+  path: '/demo/barber',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +100,9 @@ export interface FileRoutesByFullPath {
   '/demo/aurelia': typeof DemoAureliaRoute
   '/demo/noir': typeof DemoNoirRoute
   '/demo/vero': typeof DemoVeroRoute
+  '/demo/atlas': typeof DemoAtlasRoute
+  '/demo/origin': typeof DemoOriginRoute
+  '/demo/barber': typeof DemoBarberRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +115,9 @@ export interface FileRoutesByTo {
   '/demo/aurelia': typeof DemoAureliaRoute
   '/demo/noir': typeof DemoNoirRoute
   '/demo/vero': typeof DemoVeroRoute
+  '/demo/atlas': typeof DemoAtlasRoute
+  '/demo/origin': typeof DemoOriginRoute
+  '/demo/barber': typeof DemoBarberRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +131,9 @@ export interface FileRoutesById {
   '/demo/aurelia': typeof DemoAureliaRoute
   '/demo/noir': typeof DemoNoirRoute
   '/demo/vero': typeof DemoVeroRoute
+  '/demo/atlas': typeof DemoAtlasRoute
+  '/demo/origin': typeof DemoOriginRoute
+  '/demo/barber': typeof DemoBarberRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +148,9 @@ export interface FileRouteTypes {
     | '/demo/aurelia'
     | '/demo/noir'
     | '/demo/vero'
+    | '/demo/atlas'
+    | '/demo/origin'
+    | '/demo/barber'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +163,9 @@ export interface FileRouteTypes {
     | '/demo/aurelia'
     | '/demo/noir'
     | '/demo/vero'
+    | '/demo/atlas'
+    | '/demo/origin'
+    | '/demo/barber'
   id:
     | '__root__'
     | '/'
@@ -145,6 +178,9 @@ export interface FileRouteTypes {
     | '/demo/aurelia'
     | '/demo/noir'
     | '/demo/vero'
+    | '/demo/atlas'
+    | '/demo/origin'
+    | '/demo/barber'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +194,9 @@ export interface RootRouteChildren {
   DemoAureliaRoute: typeof DemoAureliaRoute
   DemoNoirRoute: typeof DemoNoirRoute
   DemoVeroRoute: typeof DemoVeroRoute
+  DemoAtlasRoute: typeof DemoAtlasRoute
+  DemoOriginRoute: typeof DemoOriginRoute
+  DemoBarberRoute: typeof DemoBarberRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +271,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoVeroRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/atlas': {
+      id: '/demo/atlas'
+      path: '/demo/atlas'
+      fullPath: '/demo/atlas'
+      preLoaderRoute: typeof DemoAtlasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/origin': {
+      id: '/demo/origin'
+      path: '/demo/origin'
+      fullPath: '/demo/origin'
+      preLoaderRoute: typeof DemoOriginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/barber': {
+      id: '/demo/barber'
+      path: '/demo/barber'
+      fullPath: '/demo/barber'
+      preLoaderRoute: typeof DemoBarberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +306,9 @@ const rootRouteChildren: RootRouteChildren = {
   DemoAureliaRoute: DemoAureliaRoute,
   DemoNoirRoute: DemoNoirRoute,
   DemoVeroRoute: DemoVeroRoute,
+  DemoAtlasRoute: DemoAtlasRoute,
+  DemoOriginRoute: DemoOriginRoute,
+  DemoBarberRoute: DemoBarberRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
