@@ -36,12 +36,12 @@ function ContactPage() {
   }
 
   return (
-    <section className="py-14 sm:py-20">
+    <section className="df-contact py-16 sm:py-24">
       <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
           <Eyebrow>Hai să vorbim</Eyebrow>
           <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Ai o idee? Hai să-i dăm formă.
+            Să construim ceva împreună.
           </h1>
           <p className="mt-5 text-muted-foreground">
             Ai nevoie de un website, de promovare online sau de ambele? Spune-ne ce ai în minte și
@@ -57,24 +57,24 @@ function ContactPage() {
           </a>
           <p className="mt-3 text-sm text-muted-foreground">WhatsApp: {WHATSAPP_DISPLAY}</p>
         </div>
-        <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+        <div className="border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pl-12">
           <h2 className="text-xl font-bold">Trimite o cerere de ofertă</h2>
-          <form onSubmit={onSubmit} className="mt-6 grid gap-4" key={pachet ?? ""}>
+          <form onSubmit={onSubmit} className="mt-8 grid gap-7" key={pachet ?? ""}>
             <label className="grid gap-1.5 text-sm">
               Numele tău
-              <input name="name" required className={field} autoComplete="name" />
+              <input name="name" placeholder="Nume și prenume" required className={field} autoComplete="name" />
             </label>
             <label className="grid gap-1.5 text-sm">
               Adresa de e-mail (opțional)
-              <input name="email" type="email" className={field} autoComplete="email" />
+              <input name="email" placeholder="email@exemplu.ro" type="email" className={field} autoComplete="email" />
             </label>
             <label className="grid gap-1.5 text-sm">
               Serviciul sau pachetul dorit
-              <input name="package" defaultValue={pachet ?? ""} className={field} />
+              <input name="package" placeholder="Website, marketing sau alt proiect" defaultValue={pachet ?? ""} className={field} />
             </label>
             <label className="grid gap-1.5 text-sm">
               Povestește-ne pe scurt despre proiectul tău
-              <textarea name="details" rows={4} required className={field} />
+              <textarea name="details" placeholder="Obiective, idei, termen estimat..." rows={4} required className={field} />
             </label>
             <button type="submit" className={btnPrimary}>
               Trimite cererea pe WhatsApp
