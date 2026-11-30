@@ -188,11 +188,14 @@ export const demos = [
     image: veroPhotos.coverInterior,
     alt: "Interior modern de restaurant cu mese pregătite",
   },
+  { slug: "barber", to: "/demo/barber", category: "Frizerie", name: "BARBER DISTRICT", text: "Concept demonstrativ pentru frizerie.", image: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80", alt: "BARBER DISTRICT – imagine ilustrativă" },
+  { slug: "origin", to: "/demo/origin", category: "Cafenea", name: "ORIGIN COFFEE", text: "Concept demonstrativ pentru cafenea.", image: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80", alt: "ORIGIN COFFEE – imagine ilustrativă" },
+  { slug: "atlas", to: "/demo/atlas", category: "Imobiliare", name: "ATLAS ESTATE", text: "Concept demonstrativ pentru imobiliare.", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80", alt: "ATLAS ESTATE – imagine ilustrativă" },
 ] as const;
 
 export const aboutStats = [
   { value: "100%", label: "Responsive" },
-  { value: "3", label: "Demo-uri" },
+  { value: "6", label: "Demo-uri" },
   { value: "∞", label: "Idei" },
 ] as const;
 
