@@ -5,6 +5,8 @@ import { DemoLeadForm } from "@/components/demo/DemoLeadForm";
 import { pageHead } from "@/lib/seo";
 import { aureliaPhotos as p } from "@/data/photos";
 
+const nav = [{"href":"#servicii","label":"Tratamente"},{"href":"#tarife","label":"Tarife"},{"href":"#galerie","label":"Galerie"},{"href":"#despre","label":"Despre"},{"href":"#programare","label":"Programare"}] as const;
+
 export const Route = createFileRoute("/demo/aurelia")({
   head: () =>
     pageHead(
