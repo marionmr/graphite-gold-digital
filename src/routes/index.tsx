@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
 import { Container, Eyebrow, btnPrimary, btnSecondary } from "@/components/site/ui";
-import { aboutStats, demos, dfPhotos, services, websitePackages } from "@/data/site";
+import { aboutStats, dfPhotos, services, websitePackages } from "@/data/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -75,44 +75,6 @@ function Index() {
                 <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-16 sm:py-24">
-        <Container>
-          <Eyebrow>Proiecte demonstrative</Eyebrow>
-          <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            Branduri. Povești. Experiențe.
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {demos.map((d) => (
-              <Link
-                key={d.slug}
-                to={d.to}
-                className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/60"
-              >
-                <SmartImage
-                  src={d.image}
-                  alt={d.alt}
-                  fallbackLabel={d.name}
-                  className="aspect-[16/10]"
-                  imgClassName="transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="flex items-center justify-between gap-4 p-5">
-                  <div className="min-w-0">
-                    <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-primary">
-                      {d.category}
-                    </p>
-                    <h3 className="mt-1 truncate text-lg font-bold">{d.name}</h3>
-                  </div>
-                  <ArrowUpRight
-                    className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary"
-                    aria-hidden
-                  />
-                </div>
-              </Link>
             ))}
           </div>
         </Container>
