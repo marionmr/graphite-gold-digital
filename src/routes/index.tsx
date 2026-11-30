@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SmartImage } from "@/components/SmartImage";
 import { Container, Eyebrow, btnPrimary, btnSecondary } from "@/components/site/ui";
-import { aboutStats, dfPhotos, services, websitePackages } from "@/data/site";
+import { aboutStats, dfPhotos, services } from "@/data/site";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -22,15 +22,14 @@ function Index() {
           <div className="animate-rise">
             <Eyebrow>Independent digital studio / România</Eyebrow>
             <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-balance sm:text-6xl xl:text-7xl">
-              Construim.<br />Transformăm.<br /><span className="text-primary">Evoluăm.</span>
+              O prezență online care <span className="text-primary">lucrează pentru afacerea ta.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Transformăm ideile și afacerile în experiențe digitale memorabile. Design modern,
-              navigare intuitivă și o prezență online care inspiră încredere.
+              Construim website-uri, dezvoltăm strategii de promovare și te ajutăm să fii mai ușor de găsit online. De la prima impresie până la următoarea cerere de ofertă.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/portofoliu" className={btnPrimary}>
-                Explorează portofoliul <ArrowRight className="size-4" aria-hidden />
+              <Link to="/servicii" className={btnPrimary}>
+                Descoperă serviciile <ArrowRight className="size-4" aria-hidden />
               </Link>
               <Link to="/contact" className={btnSecondary}>
                 Discută un proiect
@@ -80,47 +79,34 @@ function Index() {
         </Container>
       </section>
 
+      <section className="py-16 sm:py-24">
+        <Container>
+          <Eyebrow>Cum te ajutăm</Eyebrow>
+          <h2 className="mt-4 max-w-3xl text-3xl sm:text-5xl">De la vizibilitate la oportunități reale.</h2>
+          <div className="mt-10 grid gap-10 md:grid-cols-2">
+            {[
+              {n:"01",title:"Un website care inspiră încredere",text:"Prezentăm clar serviciile tale, optimizăm experiența pe telefon și simplificăm drumul către contact, programare sau cerere de ofertă."},
+              {n:"02",title:"Promovare către publicul potrivit",text:"Configurăm și administrăm campanii pe Facebook, Instagram, TikTok și Google, în funcție de obiectivele și bugetul afacerii tale."},
+              {n:"03",title:"Vizibilitate în căutările locale",text:"Te ajutăm să îți organizezi și optimizezi profilul Google Business, astfel încât oamenii să găsească mai ușor informațiile despre afacerea ta."},
+              {n:"04",title:"Suport și evoluție după lansare",text:"Oferim mentenanță și actualizări pentru ca website-ul să rămână relevant pe măsură ce afacerea ta se dezvoltă."}
+            ].map(item=><article key={item.n} className="border-t border-border pt-6"><span className="text-sm text-primary">{item.n}</span><h3 className="mt-4 text-2xl">{item.title}</h3><p className="mt-3 leading-relaxed text-muted-foreground">{item.text}</p></article>)}
+          </div>
+          <Link to="/marketing" className={btnSecondary+" mt-10"}>Descoperă serviciile de promovare <ArrowUpRight className="size-4" aria-hidden /></Link>
+        </Container>
+      </section>
       <section className="border-y border-border bg-surface py-16 sm:py-24">
         <Container>
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <Eyebrow>Pachete și prețuri</Eyebrow>
-              <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-                Alege pachetul potrivit afacerii tale.
-              </h2>
-            </div>
-            <Link
-              to="/preturi"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-            >
-              Vezi detaliile pachetelor <ArrowUpRight className="size-4" aria-hidden />
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {websitePackages.map((p) => (
-              <Link
-                key={p.name}
-                to="/preturi"
-                className={
-                  "rounded-lg border bg-card p-6 transition-colors hover:border-primary/60 " +
-                  (p.featured ? "border-primary" : "border-border")
-                }
-              >
-                <p className="text-sm font-extrabold tracking-[0.14em]">{p.name}</p>
-                <p className="mt-3 flex items-baseline gap-2">
-                  <span className="text-gold text-3xl font-extrabold">{p.price}</span>
-                  <span className="text-sm text-muted-foreground">{p.unit}</span>
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{p.description}</p>
-              </Link>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-muted-foreground">
-            Cauți promovare online?{" "}
-            <Link to="/marketing" className="font-semibold text-primary hover:underline">
-              Vezi pachetele de marketing
-            </Link>
-          </p>
+          <Eyebrow>Procesul nostru</Eyebrow>
+          <h2 className="mt-4 text-3xl sm:text-5xl">Simplu, de la idee la lansare.</h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Înțelegem afacerea","Discutăm obiectivele, publicul și nevoile tale."],
+              ["Stabilim direcția","Propunem structura, designul și serviciile potrivite."],
+              ["Construim și verificăm","Realizăm proiectul și verificăm experiența pe diferite dispozitive."],
+              ["Lansăm și optimizăm","Publicăm proiectul și stabilim pașii următori."]
+            ].map(([title,description],i)=><li key={title} className="border-t border-border pt-5"><span className="text-primary text-sm">0{i+1}</span><h3 className="mt-4 text-xl">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p></li>)}
+          </ol>
+          <Link to="/portofoliu" className={btnSecondary+" mt-10"}>Explorează portofoliul <ArrowRight className="size-4" aria-hidden /></Link>
         </Container>
       </section>
 
