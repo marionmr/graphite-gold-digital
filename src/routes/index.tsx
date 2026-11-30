@@ -19,7 +19,7 @@ function Index() {
     <>
       <section className="relative overflow-hidden">
         <Container className="grid items-center gap-6 py-9 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:py-16">
-          <div className="animate-rise">
+          <div className="df-home-intro">
             <Eyebrow>Independent digital studio / România</Eyebrow>
             <h1 className="mt-4 text-[2.35rem] font-extrabold leading-[1.02] tracking-tight text-balance sm:text-4xl xl:text-6xl">
               <span className="block text-[#F5F5F7]">Afacerea ta merită</span><span className="mt-1 block df-hero-accent">să fie remarcată.</span>
@@ -27,7 +27,7 @@ function Index() {
             <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Website-uri moderne, promovare online și vizibilitate pentru afacerea ta. Transformăm ideile în experiențe digitale care atrag atenția.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="df-home-actions mt-5 flex flex-wrap gap-2">
               <Link to="/servicii" className={btnPrimary}>
                 Descoperă serviciile <ArrowRight className="size-4" aria-hidden />
               </Link>
@@ -36,7 +36,7 @@ function Index() {
               </Link>
             </div>
           </div>
-          <div className="relative ">
+          <div className="df-home-visual relative">
             <SmartImage
               src={dfPhotos.heroWorkspace}
               alt="Spațiu de lucru pentru web design"
