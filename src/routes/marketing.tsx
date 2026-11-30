@@ -23,14 +23,14 @@ function MarketingPage() {
       </PageIntro>
       <section className="py-16 sm:py-20">
         <Container>
-          <h2 className="sr-only">Pachete de marketing</h2>
+          <h2 className="mb-8 text-3xl">Pachete de marketing</h2>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {marketingPackages.map((p) => (
               <PackageCard key={p.name} pkg={p} />
             ))}
           </div>
 
-          <div className="mt-10 flex gap-4 rounded-lg border border-primary/45 bg-card p-6 sm:p-7">
+          <div className="mt-10 flex gap-4 border-t border-border py-6">
             <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
             <div className="text-sm leading-relaxed text-foreground/90">
               <p className="font-bold text-primary">
