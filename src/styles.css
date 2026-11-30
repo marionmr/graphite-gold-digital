@@ -408,3 +408,16 @@
  .df-studio .df-home-actions a:hover svg,.df-studio .df-home-actions a:focus-visible svg { transform:translateX(3px); }
  .df-studio .df-home-actions:focus-within { animation:none; }
 }
+
+/* Pointer-only microinteractions; transforms do not change layout. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+ .df-studio main :is(button:not(:disabled), a.inline-flex.min-h-12), .df-studio footer a.inline-flex.min-h-12 {
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, filter 180ms ease;
+ }
+ .df-studio main :is(button:not(:disabled), a.inline-flex.min-h-12):hover, .df-studio footer a.inline-flex.min-h-12:hover {
+  transform: translateY(-2px) scale(1.025);
+ }
+ .df-studio main :is(button:not(:disabled), a.inline-flex.min-h-12):active, .df-studio footer a.inline-flex.min-h-12:active {
+  transform: scale(.985);
+ }
+}
