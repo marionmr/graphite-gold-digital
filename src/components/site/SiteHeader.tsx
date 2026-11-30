@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 
 const secondary = [
-  { to: "/marketing", label: "Marketing" },
   { to: "/despre", label: "Despre noi" },
 ] as const;
 
