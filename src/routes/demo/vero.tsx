@@ -14,12 +14,6 @@ export const Route = createFileRoute("/demo/vero")({
   component: VeroDemo,
 });
 
-const nav = [
-  { href: "#meniu", label: "Meniu" },
-  { href: "#galerie", label: "Galerie" },
-  { href: "#poveste", label: "Povestea" },
-  { href: "#rezervari", label: "Rezervări" },
-] as const;
 
 type Dish = { name: string; desc: string; price: string; img?: string };
 
@@ -149,38 +143,9 @@ const menu: { id: string; label: string; note: string; dishes: Dish[] }[] = [
 
 function VeroDemo() {
   return (
-    <div className="theme-vero min-h-dvh bg-background font-sans text-foreground">
+    <div className="theme-vero pb-32 min-h-dvh bg-background font-sans text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
-          <a
-            href="#top"
-            className="font-brand text-2xl font-semibold italic tracking-wide sm:text-3xl"
-          >
-            VERO
-          </a>
-          <nav
-            aria-label="Navigare VERO"
-            className="hidden items-center gap-7 text-sm font-medium uppercase tracking-[0.12em] md:flex"
-          >
-            {nav.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="#rezervari"
-            className="inline-flex min-h-10 items-center rounded-sm bg-primary px-5 text-xs font-bold uppercase tracking-[0.12em] text-primary-foreground hover:brightness-110"
-          >
-            Rezervă
-          </a>
-        </div>
-      </header>
+      <header className="relative bg-[#f7f1e4] text-[#34432b] px-6 py-6 text-center"><a href="#top" className="font-brand text-4xl italic">VERO</a><p className="text-xs tracking-widest mt-2">CUCINA CONTEMPORANEA</p><nav aria-label="Navigare VERO" className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-4 bg-[#34432b] text-[#fff8e9] text-center text-xs shadow-lg pb-[env(safe-area-inset-bottom)]"><a href="#meniu" className="block px-3 py-3 hover:underline">Meniu</a><a href="#galerie" className="block px-3 py-3 hover:underline">Galerie</a><a href="#poveste" className="block px-3 py-3 hover:underline">Poveste</a><a href="#rezervari" className="block px-3 py-3 hover:underline">Rezervă</a></nav></header>
 
       <main id="top">
         {/* Hero */}
