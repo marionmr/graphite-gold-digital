@@ -46,8 +46,8 @@ function AboutPage() {
           </div>
           <SmartImage
             src={dfPhotos.aboutTeam}
-            alt="Echipă creativă"
-            className="aspect-[4/3] rounded-lg"
+            alt="Imagine ilustrativă a unui spațiu creativ"
+            className="aspect-[4/3]"
           />
         </Container>
       </section>
@@ -56,8 +56,8 @@ function AboutPage() {
           <Eyebrow>Ce ne ghidează</Eyebrow>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {values.map((v) => (
-              <div key={v.title} className="rounded-lg border border-border bg-card p-6">
-                <h2 className="font-display text-2xl font-medium italic">{v.title}</h2>
+              <div key={v.title} className="border-t border-border py-6">
+                <h2 className="font-display text-2xl font-medium">{v.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
               </div>
             ))}
