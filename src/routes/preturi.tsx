@@ -22,8 +22,8 @@ function PricingPage() {
       </PageIntro>
       <section className="py-16 sm:py-20">
         <Container>
-          <h2 className="sr-only">Pachete website</h2>
-          <div className="grid gap-6 md:grid-cols-3">
+          <h2 className="mb-8 text-3xl">Pachete website</h2>
+          <div className="grid gap-3 md:grid-cols-3">
             {websitePackages.map((p) => (
               <PackageCard key={p.name} pkg={p} />
             ))}
@@ -39,7 +39,7 @@ function PricingPage() {
               <li key={p.name}>
                 <Link
                   to="/marketing"
-                  className="flex h-full flex-col rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/60"
+                  className="flex h-full flex-col border-t border-border py-4 transition-colors hover:border-primary/60"
                 >
                   <span className="text-xs font-extrabold tracking-[0.1em]">{p.name}</span>
                   <span className="mt-2 text-xl font-extrabold text-primary">
