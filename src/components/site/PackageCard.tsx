@@ -11,11 +11,12 @@ export function PackageCard({ pkg }: { pkg: PricePackage }) {
     <article
       className={cn(
         "relative flex flex-col rounded-lg border bg-card p-6 transition-colors duration-300 sm:p-7",
+        starter && "df-package-starter",
         (pkg.featured || starter) ? "border-primary shadow-elegant" : "border-border hover:border-foreground/25",
       )}
     >
       {(pkg.featured || starter) ? (
-        <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary-foreground">
+        <span className="df-package-label absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary-foreground">
           {starter ? "Ideal pentru start" : "Recomandat"}
         </span>
       ) : null}
