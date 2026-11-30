@@ -14,13 +14,6 @@ export const Route = createFileRoute("/demo/aurelia")({
   component: AureliaDemo,
 });
 
-const nav = [
-  { href: "#servicii", label: "Servicii" },
-  { href: "#tarife", label: "Tarife" },
-  { href: "#galerie", label: "Galerie" },
-  { href: "#despre", label: "Despre" },
-  { href: "#programare", label: "Programare" },
-] as const;
 
 const services = [
   {
@@ -82,33 +75,7 @@ function AureliaDemo() {
   return (
     <div className="theme-aurelia min-h-dvh bg-background font-sans text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
-          <a href="#top" className="font-brand text-xl tracking-[0.18em] sm:text-2xl">
-            AURELIA
-          </a>
-          <nav
-            aria-label="Navigare AURELIA"
-            className="hidden items-center gap-7 text-sm font-medium md:flex"
-          >
-            {nav.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="#programare"
-            className="inline-flex min-h-10 items-center rounded-full bg-primary px-5 text-xs font-semibold tracking-[0.12em] uppercase text-primary-foreground hover:brightness-110"
-          >
-            Programare
-          </a>
-        </div>
-      </header>
+      <header className="relative border-b border-[#d9c7b9] bg-[#fff9f3] text-[#593d38] px-5 py-8 text-center"><a href="#top" className="font-brand text-3xl tracking-[.25em]">AURELIA</a><p className="text-xs tracking-widest mt-2">BEAUTY STUDIO</p><nav aria-label="Navigare AURELIA" className="flex flex-wrap justify-center gap-2 mt-4 text-sm"><a href="#servicii" className="block px-3 py-3 hover:underline">Tratamente</a><a href="#tarife" className="block px-3 py-3 hover:underline">Tarife</a><a href="#galerie" className="block px-3 py-3 hover:underline">Galerie</a><a href="#despre" className="block px-3 py-3 hover:underline">Despre</a><a href="#programare" className="block px-3 py-3 hover:underline">Programare</a></nav></header>
 
       <main id="top">
         {/* Hero */}
