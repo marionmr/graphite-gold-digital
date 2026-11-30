@@ -21,11 +21,11 @@ function Index() {
         <Container className="grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-28">
           <div className="animate-rise">
             <Eyebrow>Independent digital studio / România</Eyebrow>
-            <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.02] tracking-tight text-balance sm:text-6xl xl:text-7xl">
-              O prezență online care <span className="text-primary">lucrează pentru afacerea ta.</span>
+            <h1 className="mt-6 text-[2.8rem] font-extrabold leading-[1.02] tracking-tight text-balance sm:text-6xl xl:text-7xl">
+              <span className="block text-[#F5F5F7]">Afacerea ta merită</span><span className="mt-2 block text-[#91A7FF]">să fie remarcată.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Construim website-uri, dezvoltăm strategii de promovare și te ajutăm să fii mai ușor de găsit online. De la prima impresie până la următoarea cerere de ofertă.
+              Un website care atrage atenția. O strategie care te face vizibil. Construim experiențe digitale care transformă interesul în oportunități pentru afacerea ta.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link to="/servicii" className={btnPrimary}>
@@ -42,10 +42,10 @@ function Index() {
               alt="Spațiu de lucru pentru web design"
               priority
               className="aspect-[4/3] lg:aspect-[4/5]"
-              imgClassName="grayscale"
+              imgClassName="saturate-[1.12] contrast-[1.05]"
             />
-            <span className="absolute bottom-4 left-4 rounded-sm bg-background/85 px-4 py-3 text-[0.65rem] font-semibold tracking-[0.16em] backdrop-blur sm:text-xs">
-              IDEI BUNE. EXPERIENȚE DIGITALE MAI BUNE.
+            <span className="absolute bottom-4 left-4 right-4 border-l-2 border-[#91A7FF] bg-[#101114]/90 px-4 py-3 text-[0.65rem] font-semibold tracking-[0.16em] text-white backdrop-blur sm:right-auto sm:text-xs">
+              DESIGN / STRATEGIE / TEHNOLOGIE
             </span>
           </div>
         </Container>
