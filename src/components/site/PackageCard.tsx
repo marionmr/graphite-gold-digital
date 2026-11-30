@@ -6,16 +6,17 @@ import { btnPrimary, btnSecondary } from "./ui";
 
 /** Package card. Its button opens the contact page with the package filled in. */
 export function PackageCard({ pkg }: { pkg: PricePackage }) {
+  const starter = pkg.name === "START" || pkg.name === "PROMO START";
   return (
     <article
       className={cn(
         "relative flex flex-col rounded-lg border bg-card p-6 transition-colors duration-300 sm:p-7",
-        pkg.featured ? "border-primary shadow-elegant" : "border-border hover:border-foreground/25",
+        (pkg.featured || starter) ? "border-primary shadow-elegant" : "border-border hover:border-foreground/25",
       )}
     >
-      {pkg.featured ? (
+      {(pkg.featured || starter) ? (
         <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-primary-foreground">
-          Recomandat
+          {starter ? "Ideal pentru start" : "Recomandat"}
         </span>
       ) : null}
       <p className="text-[0.7rem] font-bold uppercase tracking-[0.28em] text-primary">
