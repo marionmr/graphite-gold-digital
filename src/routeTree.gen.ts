@@ -10,15 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DespreRouteImport } from './routes/despre'
 import { Route as MarketingRouteImport } from './routes/marketing'
 import { Route as PortofoliuRouteImport } from './routes/portofoliu'
 import { Route as PreturiRouteImport } from './routes/preturi'
 import { Route as ServiciiRouteImport } from './routes/servicii'
+import { Route as DemoAureliaRouteImport } from './routes/demo/aurelia'
+import { Route as DemoNoirRouteImport } from './routes/demo/noir'
+import { Route as DemoVeroRouteImport } from './routes/demo/vero'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DespreRoute = DespreRouteImport.update({
@@ -46,55 +55,109 @@ const ServiciiRoute = ServiciiRouteImport.update({
   path: '/servicii',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoAureliaRoute = DemoAureliaRouteImport.update({
+  id: '/demo/aurelia',
+  path: '/demo/aurelia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoNoirRoute = DemoNoirRouteImport.update({
+  id: '/demo/noir',
+  path: '/demo/noir',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoVeroRoute = DemoVeroRouteImport.update({
+  id: '/demo/vero',
+  path: '/demo/vero',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
   '/marketing': typeof MarketingRoute
   '/portofoliu': typeof PortofoliuRoute
   '/preturi': typeof PreturiRoute
   '/servicii': typeof ServiciiRoute
+  '/demo/aurelia': typeof DemoAureliaRoute
+  '/demo/noir': typeof DemoNoirRoute
+  '/demo/vero': typeof DemoVeroRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
   '/marketing': typeof MarketingRoute
   '/portofoliu': typeof PortofoliuRoute
   '/preturi': typeof PreturiRoute
   '/servicii': typeof ServiciiRoute
+  '/demo/aurelia': typeof DemoAureliaRoute
+  '/demo/noir': typeof DemoNoirRoute
+  '/demo/vero': typeof DemoVeroRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/despre': typeof DespreRoute
   '/marketing': typeof MarketingRoute
   '/portofoliu': typeof PortofoliuRoute
   '/preturi': typeof PreturiRoute
   '/servicii': typeof ServiciiRoute
+  '/demo/aurelia': typeof DemoAureliaRoute
+  '/demo/noir': typeof DemoNoirRoute
+  '/demo/vero': typeof DemoVeroRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/despre' | '/marketing' | '/portofoliu' | '/preturi' | '/servicii'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/despre' | '/marketing' | '/portofoliu' | '/preturi' | '/servicii'
-  id:
-    | '__root__'
     | '/'
+    | '/contact'
     | '/despre'
     | '/marketing'
     | '/portofoliu'
     | '/preturi'
     | '/servicii'
+    | '/demo/aurelia'
+    | '/demo/noir'
+    | '/demo/vero'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/contact'
+    | '/despre'
+    | '/marketing'
+    | '/portofoliu'
+    | '/preturi'
+    | '/servicii'
+    | '/demo/aurelia'
+    | '/demo/noir'
+    | '/demo/vero'
+  id:
+    | '__root__'
+    | '/'
+    | '/contact'
+    | '/despre'
+    | '/marketing'
+    | '/portofoliu'
+    | '/preturi'
+    | '/servicii'
+    | '/demo/aurelia'
+    | '/demo/noir'
+    | '/demo/vero'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
   DespreRoute: typeof DespreRoute
   MarketingRoute: typeof MarketingRoute
   PortofoliuRoute: typeof PortofoliuRoute
   PreturiRoute: typeof PreturiRoute
   ServiciiRoute: typeof ServiciiRoute
+  DemoAureliaRoute: typeof DemoAureliaRoute
+  DemoNoirRoute: typeof DemoNoirRoute
+  DemoVeroRoute: typeof DemoVeroRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -104,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/despre': {
@@ -141,16 +211,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiciiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo/aurelia': {
+      id: '/demo/aurelia'
+      path: '/demo/aurelia'
+      fullPath: '/demo/aurelia'
+      preLoaderRoute: typeof DemoAureliaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/noir': {
+      id: '/demo/noir'
+      path: '/demo/noir'
+      fullPath: '/demo/noir'
+      preLoaderRoute: typeof DemoNoirRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/vero': {
+      id: '/demo/vero'
+      path: '/demo/vero'
+      fullPath: '/demo/vero'
+      preLoaderRoute: typeof DemoVeroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
   DespreRoute: DespreRoute,
   MarketingRoute: MarketingRoute,
   PortofoliuRoute: PortofoliuRoute,
   PreturiRoute: PreturiRoute,
   ServiciiRoute: ServiciiRoute,
+  DemoAureliaRoute: DemoAureliaRoute,
+  DemoNoirRoute: DemoNoirRoute,
+  DemoVeroRoute: DemoVeroRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
