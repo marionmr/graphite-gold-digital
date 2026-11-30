@@ -8,7 +8,7 @@ export function Container({ children, className }: { children: ReactNode; classN
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p
-      className={cn("text-[0.7rem] font-bold uppercase tracking-[0.28em] text-primary", className)}
+      className={cn("text-[0.7rem] font-medium uppercase tracking-[0.14em] text-primary", className)}
     >
       {children}
     </p>
@@ -44,6 +44,6 @@ export function PageIntro({
 }
 
 export const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-gold px-6 text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground transition-[filter,transform] duration-300 hover:brightness-110 active:scale-[0.98]";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-gold px-6 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:brightness-110";
 export const btnSecondary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-foreground/30 px-6 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors duration-300 hover:border-primary hover:text-primary";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-foreground/30 px-6 text-sm font-semibold text-foreground transition-colors duration-300 hover:border-primary hover:text-primary";
