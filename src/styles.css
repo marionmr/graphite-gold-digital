@@ -392,3 +392,19 @@
 .df-studio .df-package-starter .df-package-label { background: #254741; color: #a5f3e5; }
 .df-studio .df-package-starter:hover { border-color: var(--df-mint); }
 @media (forced-colors: active) { .df-studio .df-hero-accent { background:none; -webkit-text-fill-color:currentColor; } }
+
+/* Homepage entrance: no overlay, timers, or animation library. */
+@keyframes df-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@keyframes df-image-enter { from { opacity:.55; transform:translateY(9px) scale(.985); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: no-preference) {
+ .df-studio .df-home-intro > :first-child { animation:df-enter .38s ease-out both; }
+ .df-studio .df-home-intro h1 > span { animation:df-enter .46s cubic-bezier(.2,.7,.2,1) .06s both; }
+ .df-studio .df-home-intro h1 > span + span { animation-delay:.16s; }
+ .df-studio .df-home-intro > p { animation:df-enter .42s ease-out .23s both; }
+ .df-studio .df-home-actions { animation:df-enter .42s ease-out .3s both; }
+ .df-studio .df-home-visual { animation:df-image-enter .65s cubic-bezier(.2,.7,.2,1) .08s both; }
+ .df-studio .df-home-visual .df-hero-caption { animation:df-enter .35s ease-out .42s both; }
+ .df-studio .df-home-actions a svg { transition:transform .2s ease; }
+ .df-studio .df-home-actions a:hover svg,.df-studio .df-home-actions a:focus-visible svg { transform:translateX(3px); }
+ .df-studio .df-home-actions:focus-within { animation:none; }
+}
