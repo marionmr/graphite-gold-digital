@@ -9,6 +9,12 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { SiteHeader } from "../components/site/SiteHeader";
+import { BottomNav } from "../components/site/BottomNav";
+import { SiteFooter } from "../components/site/SiteFooter";
+import { WhatsAppFab } from "../components/WhatsAppFab";
+import { DEFAULT_WHATSAPP_TEXT } from "../lib/whatsapp";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -80,22 +86,36 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#111216" },
+      { title: "DIGITAL FLOW | Web Design & Marketing" },
+      {
+        name: "description",
+        content: "DIGITAL FLOW - website-uri moderne și servicii de promovare pentru afaceri.",
+      },
+      { name: "author", content: "DIGITAL FLOW" },
+      { property: "og:site_name", content: "DIGITAL FLOW" },
+      { property: "og:locale", content: "ro_RO" },
+      { property: "og:title", content: "DIGITAL FLOW | Web Design & Marketing" },
+      {
+        property: "og:description",
+        content: "DIGITAL FLOW - website-uri moderne și servicii de promovare pentru afaceri.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Jost:wght@300;400;500;600&family=Karla:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Michroma&family=Sora:wght@300;400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -106,7 +126,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ro">
       <head>
         <HeadContent />
       </head>
@@ -123,8 +143,47 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteChrome>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </SiteChrome>
     </QueryClientProvider>
+  );
+}
+
+/** DIGITAL FLOW header, bottom bar and footer; demo sites bring their own and keep only WhatsApp. */
+function SiteChrome({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const demo = /^\/demo\/(noir|aurelia|vero)/.exec(pathname)?.[1];
+
+  if (demo) {
+    const name = demo.toUpperCase();
+    return (
+      <>
+        {children}
+        <WhatsAppFab
+          aboveNav={false}
+          text={`Bună! Am văzut demo-ul ${name} pe site-ul DIGITAL FLOW și aș vrea un website asemănător.`}
+        />
+      </>
+    );
+  }
+
+  return (
+    <div className="pb-nav flex min-h-dvh flex-col bg-background font-sans text-foreground">
+      <a
+        href="#continut"
+        className="sr-only z-[60] rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Sari la conținut
+      </a>
+      <SiteHeader />
+      <main id="continut" className="flex-1">
+        {children}
+      </main>
+      <SiteFooter />
+      <BottomNav />
+      <WhatsAppFab aboveNav text={DEFAULT_WHATSAPP_TEXT} />
+    </div>
   );
 }
