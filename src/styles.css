@@ -8,6 +8,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./studio.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -272,6 +273,11 @@
   }
 }
 
+/* The local example uses the same subject for matte and glossy finishes. */
+.theme-noir #galerie figure:first-child img[src="/studio/suv.webp"] {
+  filter: contrast(.68) saturate(.48) brightness(.9);
+}
+
 /* Independent demo art direction — scoped to demo roots only. */
 .theme-noir { font-family: "Sora", sans-serif; }
 .theme-noir .font-display, .theme-noir .font-brand { font-family: "Michroma", sans-serif; }
@@ -331,93 +337,4 @@
 @media (max-width: 480px) {
   .theme-noir #servicii article { grid-template-columns: 1fr; }
   .theme-noir #servicii article > :first-child { aspect-ratio: 16/9; }
-}
-
-/* DIGITAL FLOW 2.0 — agency-only visual system. Demo tokens remain unchanged. */
-.df-studio {
- --background: #101114; --foreground: #F5F5F7; --card: #17191e; --card-foreground: #F5F5F7;
- --surface: #15171c; --primary: #8299ff; --primary-foreground: #fff;
- --secondary: #20232A; --secondary-foreground: #F5F5F7;
- --muted: #20232A; --muted-foreground: #a5adba; --accent: #232e51; --accent-foreground: #b8c6ff;
- --border: #30343e; --input: #414652; --ring: #8299ff;
- --gradient-gold: linear-gradient(#4169FF,#4169FF); --radius: .375rem;
- --font-sans-app: "Inter", Arial, sans-serif; --font-display-app: "Inter", Arial, sans-serif; --font-brand-app: "Inter", Arial, sans-serif;
- --nav-h: 3.75rem;
- font-family: var(--font-sans-app); color-scheme: dark;
-}
-.df-studio h1,.df-studio h2,.df-studio h3 {font-family:var(--font-display-app);font-weight:600;letter-spacing:-.028em;}
-.df-studio h1 {line-height:1.12;}
-.df-studio .italic {font-style:normal;}
-.df-studio .text-gold {background:none;color:#F5F5F7;}
-.df-studio .bg-gold {background:#4169FF;color:white;}
-.df-studio .shadow-elegant {box-shadow:none;}
-.df-studio main section {scroll-margin-top:5rem;}
-.df-studio .df-editorial-list article {border:0;border-top:1px solid var(--border);border-radius:0;background:transparent;padding:1.75rem 0;}
-.df-studio .df-portfolio article {border:0;border-radius:0;background:transparent;}
-.df-studio .df-portfolio article > div:last-child {padding-inline:0;}
-.df-studio .df-portfolio article a {width:fit-content;}
-.df-studio .df-contact input,.df-studio .df-contact textarea {border:0;border-bottom:1px solid var(--input);border-radius:0;background:transparent;padding-inline:0;}
-.df-studio .df-contact input:focus,.df-studio .df-contact textarea:focus {border-bottom-color:var(--ring);}
-.df-studio .df-contact input:focus-visible,.df-studio .df-contact textarea:focus-visible {outline:2px solid var(--ring);outline-offset:3px;}
-.df-studio .animate-rise {animation-duration:.45s;}
-@media (min-width:768px) {
- .df-studio .df-editorial-list article {display:grid;grid-template-columns: minmax(100px,.5fr) minmax(0,1fr) minmax(0,1.3fr);gap:1.5rem;align-items:start;}
- .df-studio .df-editorial-list article > * {margin-top:0;}
-}
-@media (prefers-reduced-motion:reduce){.df-studio .animate-rise{animation:none;}}
-
-/* Restrained ambient accents, shared across the agency only. */
-.df-studio {
- --df-violet: #A78BFA;
- --df-mint: #5EEAD4;
- --surface: #181923;
- --card: #191b23;
- --border: #343745;
-}
-.df-studio main > section:first-child {
- background-image: radial-gradient(ellipse at 92% 8%, rgba(167,139,250,.13), transparent 58%), radial-gradient(ellipse at 100% 100%, rgba(94,234,212,.055), transparent 46%);
-}
-.df-studio main section.bg-surface {
- background-image: linear-gradient(115deg, rgba(167,139,250,.035), transparent 65%);
-}
-.df-studio .df-hero-accent {
- color: #a7b5ff;
- background: linear-gradient(100deg,#91A7FF 12%,#B6A3F4 95%);
- background-clip: text;
- -webkit-text-fill-color: transparent;
-}
-.df-studio .df-hero-caption { border-left-color: var(--df-mint); }
-.df-studio .df-editorial-list article:hover { border-top-color: #77718d; }
-.df-studio .df-package-starter { border-color: #477d78; }
-.df-studio .df-package-starter .df-package-label { background: #254741; color: #a5f3e5; }
-.df-studio .df-package-starter:hover { border-color: var(--df-mint); }
-@media (forced-colors: active) { .df-studio .df-hero-accent { background:none; -webkit-text-fill-color:currentColor; } }
-
-/* Homepage entrance: no overlay, timers, or animation library. */
-@keyframes df-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
-@keyframes df-image-enter { from { opacity:.55; transform:translateY(9px) scale(.985); } to { opacity:1; transform:none; } }
-@media (prefers-reduced-motion: no-preference) {
- .df-studio .df-home-intro > :first-child { animation:df-enter .38s ease-out both; }
- .df-studio .df-home-intro h1 > span { animation:df-enter .46s cubic-bezier(.2,.7,.2,1) .06s both; }
- .df-studio .df-home-intro h1 > span + span { animation-delay:.16s; }
- .df-studio .df-home-intro > p { animation:df-enter .42s ease-out .23s both; }
- .df-studio .df-home-actions { animation:df-enter .42s ease-out .3s both; }
- .df-studio .df-home-visual { animation:df-image-enter .65s cubic-bezier(.2,.7,.2,1) .08s both; }
- .df-studio .df-home-visual .df-hero-caption { animation:df-enter .35s ease-out .42s both; }
- .df-studio .df-home-actions a svg { transition:transform .2s ease; }
- .df-studio .df-home-actions a:hover svg,.df-studio .df-home-actions a:focus-visible svg { transform:translateX(3px); }
- .df-studio .df-home-actions:focus-within { animation:none; }
-}
-
-/* Pointer-only microinteractions; transforms do not change layout. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
- .df-studio main :is(button:not(:disabled), a.inline-flex.min-h-12), .df-studio footer a.inline-flex.min-h-12 {
-  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease, filter 180ms ease;
- }
- .df-studio main :is(button:not(:disabled), a.inline-flex.min-h-12):hover, .df-studio footer a.inline-flex.min-h-12:hover {
-  transform: translateY(-2px) scale(1.025);
- }
- .df-studio main :is(button:not(:disabled), a.inline-flex.min-h-12):active, .df-studio footer a.inline-flex.min-h-12:active {
-  transform: scale(.985);
- }
 }

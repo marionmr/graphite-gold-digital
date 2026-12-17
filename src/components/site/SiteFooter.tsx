@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUp } from "lucide-react";
 import { Logo } from "./Logo";
-import { WHATSAPP_DISPLAY } from "@/lib/whatsapp";
+import { Container } from "./ui";
+import { DEFAULT_WHATSAPP_TEXT, WHATSAPP_DISPLAY, whatsappUrl } from "@/lib/whatsapp";
 
-const links = [
+const pages = [
   { to: "/", label: "Acasă" },
   { to: "/servicii", label: "Servicii" },
   { to: "/portofoliu", label: "Portofoliu" },
@@ -14,35 +16,43 @@ const links = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1.2fr_2fr]">
-        <div className="space-y-3">
-          <Logo />
-          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Website-uri moderne și servicii de promovare pentru afaceri.
-          </p>
-          <p className="text-sm text-muted-foreground">WhatsApp: {WHATSAPP_DISPLAY}</p>
-        </div>
-        <nav
-          aria-label="Toate paginile"
-          className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-4"
-        >
-          {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="py-1 text-sm text-muted-foreground transition-colors hover:text-primary"
+    <footer className="df-footer">
+      <Container>
+        <div className="df-footer-grid">
+          <div>
+            <Logo />
+            <p>
+              Web design și marketing online
+              <br />
+              pentru afaceri din România.
+            </p>
+          </div>
+          <nav aria-label="Toate paginile">
+            {pages.map(({ to, label }) => (
+              <Link key={to} to={to}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div>
+            <p>Scrie-ne pe WhatsApp</p>
+            <a
+              className="df-phone"
+              href={whatsappUrl(DEFAULT_WHATSAPP_TEXT)}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-      <div className="border-t border-border">
-        <p className="mx-auto w-full max-w-7xl px-5 py-5 text-xs text-muted-foreground sm:px-8">
-          © 2026 DIGITAL FLOW. Toate drepturile rezervate.
-        </p>
-      </div>
+              {WHATSAPP_DISPLAY}
+            </a>
+          </div>
+        </div>
+        <div className="df-copyright">
+          <span>© {new Date().getFullYear()} DIGITAL FLOW</span>
+          <a href="#continut">
+            Înapoi sus <ArrowUp size={15} aria-hidden />
+          </a>
+        </div>
+      </Container>
     </footer>
   );
 }

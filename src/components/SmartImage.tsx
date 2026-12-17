@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ImageOff } from "lucide-react";
+import { photoFallback } from "@/data/photoFallbacks";
 import { cn } from "@/lib/utils";
 
 interface SmartImageProps {
@@ -7,19 +8,17 @@ interface SmartImageProps {
   alt: string;
   className?: string;
   imgClassName?: string;
-  /** First visible image: load eagerly at high priority. */
   priority?: boolean;
   width?: number;
   height?: number;
-  /** Label shown in the themed fallback panel if the photo fails to load. */
   fallbackLabel?: string;
 }
 
-/**
- * Photo with a themed fallback. The wrapper keeps its size, so a failed photo never
- * leaves an empty hole: it shows a panel in the current theme's colours instead.
- */
-export function SmartImage({
+export function SmartImage(props: SmartImageProps) {
+  return <Photo key={props.src} {...props} />;
+}
+
+function Photo({
   src,
   alt,
   className,
@@ -30,17 +29,19 @@ export function SmartImage({
   fallbackLabel,
 }: SmartImageProps) {
   const ref = useRef<HTMLImageElement>(null);
-  const [failed, setFailed] = useState(false);
+  const local = photoFallback(src);
+  const [url, setUrl] = useState(src);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    // An image can finish (or fail) before hydration attaches the handlers.
+    // Catch cached images that finished before React hydrated the page.
     const img = ref.current;
-    if (img?.complete) {
-      if (img.naturalWidth === 0) setFailed(true);
-      else setLoaded(true);
-    }
-  }, [src]);
+    if (!img?.complete || !img.currentSrc) return;
+    if (img.naturalWidth) setLoaded(true);
+    else if (local && url !== local) setUrl(local);
+    else setFailed(true);
+  }, [url, local]);
 
   return (
     <div className={cn("relative overflow-hidden bg-muted", className)}>
@@ -56,7 +57,7 @@ export function SmartImage({
       ) : (
         <img
           ref={ref}
-          src={src}
+          src={url}
           alt={alt}
           width={width}
           height={height}
@@ -64,7 +65,10 @@ export function SmartImage({
           decoding={priority ? "sync" : "async"}
           fetchPriority={priority ? "high" : "auto"}
           onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          onError={() => {
+            if (local && url !== local) setUrl(local);
+            else setFailed(true);
+          }}
           className={cn(
             "absolute inset-0 size-full object-cover transition-opacity duration-700",
             loaded || priority ? "opacity-100" : "opacity-0",

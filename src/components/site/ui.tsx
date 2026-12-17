@@ -1,18 +1,14 @@
 import type { ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
+  return <div className={cn("df-wrap", className)}>{children}</div>;
 }
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={cn("text-[0.7rem] font-medium uppercase tracking-[0.14em] text-primary", className)}
-    >
-      {children}
-    </p>
-  );
+  return <p className={cn("df-kicker", className)}>{children}</p>;
 }
 
 export function PageIntro({
@@ -25,25 +21,36 @@ export function PageIntro({
   children?: ReactNode;
 }) {
   return (
-    <section className="border-b border-border">
-      <Container className="py-14 sm:py-20 lg:py-24">
-        <div className="max-w-3xl animate-rise">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          {children ? (
-            <div className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {children}
-            </div>
-          ) : null}
-        </div>
+    <section className="df-intro">
+      <Container>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <h1>
+          {title}
+          {typeof title === "string" && <span className="df-dot">.</span>}
+        </h1>
+        {children && <div className="df-lead">{children}</div>}
       </Container>
     </section>
   );
 }
 
-export const btnPrimary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-gold px-6 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:brightness-110";
-export const btnSecondary =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-foreground/30 px-6 text-sm font-semibold text-foreground transition-colors duration-300 hover:border-primary hover:text-primary";
+export const btnPrimary = "df-button df-primary";
+export const btnSecondary = "df-button df-secondary";
+
+export function ProjectCTA() {
+  return (
+    <section className="df-close">
+      <Container>
+        <div>
+          <Eyebrow>Hai să vorbim</Eyebrow>
+          <h2>
+            Ce ai vrea să construim<span className="df-dot">?</span>
+          </h2>
+        </div>
+        <Link to="/contact" className={btnPrimary}>
+          Discută un proiect <ArrowUpRight size={19} aria-hidden />
+        </Link>
+      </Container>
+    </section>
+  );
+}

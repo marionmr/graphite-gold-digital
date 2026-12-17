@@ -5,7 +5,12 @@ import { DemoLeadForm } from "@/components/demo/DemoLeadForm";
 import { pageHead } from "@/lib/seo";
 import { veroPhotos as p } from "@/data/photos";
 
-const nav = [{"href":"#meniu","label":"Meniu"},{"href":"#galerie","label":"Galerie"},{"href":"#poveste","label":"Povestea"},{"href":"#rezervari","label":"Rezervări"}] as const;
+const nav = [
+  { href: "#meniu", label: "Meniu" },
+  { href: "#galerie", label: "Galerie" },
+  { href: "#poveste", label: "Povestea" },
+  { href: "#rezervari", label: "Rezervări" },
+] as const;
 
 export const Route = createFileRoute("/demo/vero")({
   head: () =>
@@ -15,7 +20,6 @@ export const Route = createFileRoute("/demo/vero")({
     ),
   component: VeroDemo,
 });
-
 
 type Dish = { name: string; desc: string; price: string; img?: string };
 
@@ -147,7 +151,29 @@ function VeroDemo() {
   return (
     <div className="theme-vero pb-32 min-h-dvh bg-background font-sans text-foreground">
       {/* Header */}
-      <header className="relative bg-[#f7f1e4] text-[#34432b] px-6 py-6 text-center"><a href="#top" className="font-brand text-4xl italic">VERO</a><p className="text-xs tracking-widest mt-2">CUCINA CONTEMPORANEA</p><nav aria-label="Navigare VERO" className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-4 bg-[#34432b] text-[#fff8e9] text-center text-xs shadow-lg pb-[env(safe-area-inset-bottom)]"><a href="#meniu" className="block px-3 py-3 hover:underline">Meniu</a><a href="#galerie" className="block px-3 py-3 hover:underline">Galerie</a><a href="#poveste" className="block px-3 py-3 hover:underline">Poveste</a><a href="#rezervari" className="block px-3 py-3 hover:underline">Rezervă</a></nav></header>
+      <header className="relative bg-[#f7f1e4] text-[#34432b] px-6 py-6 text-center">
+        <a href="#top" className="font-brand text-4xl italic">
+          VERO
+        </a>
+        <p className="text-xs tracking-widest mt-2">CUCINA CONTEMPORANEA</p>
+        <nav
+          aria-label="Navigare VERO"
+          className="fixed inset-x-0 bottom-0 z-[60] grid grid-cols-4 bg-[#34432b] text-[#fff8e9] text-center text-xs shadow-lg pb-[env(safe-area-inset-bottom)]"
+        >
+          <a href="#meniu" className="block px-3 py-3 hover:underline">
+            Meniu
+          </a>
+          <a href="#galerie" className="block px-3 py-3 hover:underline">
+            Galerie
+          </a>
+          <a href="#poveste" className="block px-3 py-3 hover:underline">
+            Poveste
+          </a>
+          <a href="#rezervari" className="block px-3 py-3 hover:underline">
+            Rezervă
+          </a>
+        </nav>
+      </header>
 
       <main id="top">
         {/* Hero */}

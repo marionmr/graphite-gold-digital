@@ -5,7 +5,13 @@ import { DemoLeadForm } from "@/components/demo/DemoLeadForm";
 import { pageHead } from "@/lib/seo";
 import { noirPhotos as p } from "@/data/photos";
 
-const nav = [{"href":"#servicii","label":"Servicii"},{"href":"#pachete","label":"Pachete"},{"href":"#galerie","label":"Galerie"},{"href":"#proces","label":"Proces"},{"href":"#programare","label":"Programare"}] as const;
+const nav = [
+  { href: "#servicii", label: "Servicii" },
+  { href: "#pachete", label: "Pachete" },
+  { href: "#galerie", label: "Galerie" },
+  { href: "#proces", label: "Proces" },
+  { href: "#programare", label: "Programare" },
+] as const;
 
 export const Route = createFileRoute("/demo/noir")({
   head: () =>
@@ -15,7 +21,6 @@ export const Route = createFileRoute("/demo/noir")({
     ),
   component: NoirDemo,
 });
-
 
 const services = [
   {
@@ -101,7 +106,50 @@ function NoirDemo() {
   return (
     <div className="theme-noir lg:pl-56 min-h-dvh bg-background font-sans text-foreground">
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-[#111318] text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-56 lg:border-r lg:border-white/15"><div className="flex items-center justify-between p-5 lg:h-full lg:flex-col lg:items-start lg:justify-start lg:gap-12"><a href="#top" className="font-brand text-xl tracking-widest">NOIR.</a><nav aria-label="Navigare NOIR" className="hidden lg:grid gap-2 w-full"><a href="#servicii" className="block px-3 py-3 hover:underline">01 / Servicii</a><a href="#pachete" className="block px-3 py-3 hover:underline">02 / Pachete</a><a href="#galerie" className="block px-3 py-3 hover:underline">03 / Galerie</a><a href="#proces" className="block px-3 py-3 hover:underline">04 / Proces</a><a href="#programare" className="block px-3 py-3 hover:underline">05 / Programare</a></nav><details className="lg:hidden"><summary className="cursor-pointer">Meniu ☰</summary><nav className="absolute right-0 top-full bg-[#111318] p-4"><a href="#servicii" className="block px-3 py-3 hover:underline">Servicii</a><a href="#pachete" className="block px-3 py-3 hover:underline">Pachete</a><a href="#galerie" className="block px-3 py-3 hover:underline">Galerie</a><a href="#proces" className="block px-3 py-3 hover:underline">Proces</a><a href="#programare" className="block px-3 py-3 hover:underline">Programare</a></nav></details></div></header>
+      <header className="sticky top-0 z-40 bg-[#111318] text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-56 lg:border-r lg:border-white/15">
+        <div className="flex items-center justify-between p-5 lg:h-full lg:flex-col lg:items-start lg:justify-start lg:gap-12">
+          <a href="#top" className="font-brand text-xl tracking-widest">
+            NOIR.
+          </a>
+          <nav aria-label="Navigare NOIR" className="hidden lg:grid gap-2 w-full">
+            <a href="#servicii" className="block px-3 py-3 hover:underline">
+              01 / Servicii
+            </a>
+            <a href="#pachete" className="block px-3 py-3 hover:underline">
+              02 / Pachete
+            </a>
+            <a href="#galerie" className="block px-3 py-3 hover:underline">
+              03 / Galerie
+            </a>
+            <a href="#proces" className="block px-3 py-3 hover:underline">
+              04 / Proces
+            </a>
+            <a href="#programare" className="block px-3 py-3 hover:underline">
+              05 / Programare
+            </a>
+          </nav>
+          <details className="lg:hidden">
+            <summary className="cursor-pointer">Meniu ☰</summary>
+            <nav className="absolute right-0 top-full bg-[#111318] p-4">
+              <a href="#servicii" className="block px-3 py-3 hover:underline">
+                Servicii
+              </a>
+              <a href="#pachete" className="block px-3 py-3 hover:underline">
+                Pachete
+              </a>
+              <a href="#galerie" className="block px-3 py-3 hover:underline">
+                Galerie
+              </a>
+              <a href="#proces" className="block px-3 py-3 hover:underline">
+                Proces
+              </a>
+              <a href="#programare" className="block px-3 py-3 hover:underline">
+                Programare
+              </a>
+            </nav>
+          </details>
+        </div>
+      </header>
 
       <main id="top">
         {/* Hero */}
@@ -232,9 +280,12 @@ function NoirDemo() {
               Galerie
             </p>
             <h2 className="mt-4 font-display text-3xl tracking-wide uppercase sm:text-4xl">
-              Rezultate, nu promisiuni.
+              Înainte și după detailing.
             </h2>
 
+            <p className="mt-3 text-sm text-muted-foreground">
+              Simulare vizuală pentru acest concept demonstrativ.
+            </p>
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               <figure className="overflow-hidden rounded-md border border-border">
                 <SmartImage

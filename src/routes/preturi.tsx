@@ -1,15 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Info } from "lucide-react";
-import { PackageCard } from "@/components/site/PackageCard";
-import { Container, PageIntro } from "@/components/site/ui";
-import { marketingPackages, websitePackages } from "@/data/site";
+import { Calculator, ArrowDown } from "lucide-react";
+import { Packages } from "@/components/site/PackageCard";
+import { Budget } from "@/components/site/Budget";
+import { PageIntro, btnPrimary, btnSecondary } from "@/components/site/ui";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/preturi")({
+  validateSearch: (s: Record<string, unknown>): { pachet?: string } =>
+    typeof s["pachet"] === "string" ? { pachet: s["pachet"].slice(0, 350) } : {},
   head: () =>
     pageHead(
       "Prețuri website și marketing | DIGITAL FLOW",
-      "Pachete website START 699 lei, BUSINESS 999 lei și mentenanță CARE 199 lei/lună.",
+      "Site-uri de la 699 lei, mentenanță și promovare online. Compară pachetele și calculează bugetul inițial și lunar.",
     ),
   component: PricingPage,
 });
@@ -17,37 +19,25 @@ export const Route = createFileRoute("/preturi")({
 function PricingPage() {
   return (
     <>
-      <PageIntro eyebrow="Pachete și prețuri" title="Alege pachetul potrivit afacerii tale.">
-        Prețuri de pornire. Oferta finală se stabilește în funcție de cerințele proiectului.
+      <PageIntro eyebrow="Pachete și prețuri" title="Bugetul proiectului tău">
+        Acestea sunt prețuri de pornire. Stabilim oferta finală după ce discutăm cerințele
+        proiectului.
+        <nav className="df-actions" aria-label="Secțiuni prețuri">
+          <a href="#calculator" className={btnPrimary}>
+            <Calculator size={18} aria-hidden />
+            Calculează bugetul
+          </a>
+          <a href="#website" className={btnSecondary}>
+            Website <ArrowDown size={16} aria-hidden />
+          </a>
+          <a href="#marketing" className={btnSecondary}>
+            Marketing <ArrowDown size={16} aria-hidden />
+          </a>
+        </nav>
       </PageIntro>
-      <section className="py-16 sm:py-20">
-        <Container>
-          <h2 className="mb-8 text-3xl">Pachete website</h2>
-          <div className="grid gap-3 md:grid-cols-3">
-            {websitePackages.map((p) => (
-              <PackageCard key={p.name} pkg={p} />
-            ))}
-          </div>
-        </Container>
-      </section>
-      <section className="border-t border-border bg-surface py-14">
-        <Container>
-          <h2 className="text-2xl font-extrabold sm:text-3xl">Pachete de marketing</h2>
-          <p className="mt-2 text-muted-foreground">Bugetul reclamelor nu este inclus în preț.</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {marketingPackages.map((p) => (
-              <PackageCard key={p.name} pkg={p} />
-            ))}
-          </div>
-          <div className="mt-10 flex gap-3 border-t border-border pt-6">
-            <Info className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-            <div className="text-sm leading-relaxed text-muted-foreground">
-              <p className="font-semibold text-foreground">Bugetul publicitar se achită separat.</p>
-              <p className="mt-2">Prețurile reprezintă costul serviciilor DIGITAL FLOW. Bugetul reclamelor se stabilește împreună cu clientul și se achită direct către platformele publicitare. Rezultatele depind de buget, concurență, ofertă și public.</p>
-            </div>
-          </div>
-        </Container>
-      </section>
+      <Packages />
+      <Packages marketing />
+      <Budget />
     </>
   );
 }

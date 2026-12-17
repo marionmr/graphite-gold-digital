@@ -5,7 +5,13 @@ import { DemoLeadForm } from "@/components/demo/DemoLeadForm";
 import { pageHead } from "@/lib/seo";
 import { aureliaPhotos as p } from "@/data/photos";
 
-const nav = [{"href":"#servicii","label":"Tratamente"},{"href":"#tarife","label":"Tarife"},{"href":"#galerie","label":"Galerie"},{"href":"#despre","label":"Despre"},{"href":"#programare","label":"Programare"}] as const;
+const nav = [
+  { href: "#servicii", label: "Tratamente" },
+  { href: "#tarife", label: "Tarife" },
+  { href: "#galerie", label: "Galerie" },
+  { href: "#despre", label: "Despre" },
+  { href: "#programare", label: "Programare" },
+] as const;
 
 export const Route = createFileRoute("/demo/aurelia")({
   head: () =>
@@ -15,7 +21,6 @@ export const Route = createFileRoute("/demo/aurelia")({
     ),
   component: AureliaDemo,
 });
-
 
 const services = [
   {
@@ -77,7 +82,32 @@ function AureliaDemo() {
   return (
     <div className="theme-aurelia min-h-dvh bg-background font-sans text-foreground">
       {/* Header */}
-      <header className="relative border-b border-[#d9c7b9] bg-[#fff9f3] text-[#593d38] px-5 py-8 text-center"><a href="#top" className="font-brand text-3xl tracking-[.25em]">AURELIA</a><p className="text-xs tracking-widest mt-2">BEAUTY STUDIO</p><nav aria-label="Navigare AURELIA" className="flex flex-wrap justify-center gap-2 mt-4 text-sm"><a href="#servicii" className="block px-3 py-3 hover:underline">Tratamente</a><a href="#tarife" className="block px-3 py-3 hover:underline">Tarife</a><a href="#galerie" className="block px-3 py-3 hover:underline">Galerie</a><a href="#despre" className="block px-3 py-3 hover:underline">Despre</a><a href="#programare" className="block px-3 py-3 hover:underline">Programare</a></nav></header>
+      <header className="relative border-b border-[#d9c7b9] bg-[#fff9f3] text-[#593d38] px-5 py-8 text-center">
+        <a href="#top" className="font-brand text-3xl tracking-[.25em]">
+          AURELIA
+        </a>
+        <p className="text-xs tracking-widest mt-2">BEAUTY STUDIO</p>
+        <nav
+          aria-label="Navigare AURELIA"
+          className="flex flex-wrap justify-center gap-2 mt-4 text-sm"
+        >
+          <a href="#servicii" className="block px-3 py-3 hover:underline">
+            Tratamente
+          </a>
+          <a href="#tarife" className="block px-3 py-3 hover:underline">
+            Tarife
+          </a>
+          <a href="#galerie" className="block px-3 py-3 hover:underline">
+            Galerie
+          </a>
+          <a href="#despre" className="block px-3 py-3 hover:underline">
+            Despre
+          </a>
+          <a href="#programare" className="block px-3 py-3 hover:underline">
+            Programare
+          </a>
+        </nav>
+      </header>
 
       <main id="top">
         {/* Hero */}

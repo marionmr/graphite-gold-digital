@@ -1,72 +1,75 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { SmartImage } from "@/components/SmartImage";
-import { Container, Eyebrow, PageIntro, btnPrimary } from "@/components/site/ui";
-import { aboutStats, dfPhotos } from "@/data/site";
+import { ArrowUpRight } from "lucide-react";
+import { Container, Eyebrow, ProjectCTA, btnSecondary } from "@/components/site/ui";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/despre")({
   head: () =>
     pageHead(
-      "Despre noi | DIGITAL FLOW",
-      "Digitalul trebuie să lucreze pentru afacerea ta. Creăm concepte digitale clare, cu atenție la detalii.",
+      "Despre studio | DIGITAL FLOW",
+      "Suntem un studio independent de web design și marketing din România. Află cum gândim site-urile pentru afacerile locale.",
     ),
   component: AboutPage,
 });
 
-const values = [
-  { title: "Claritate", text: "Pagini ușor de parcurs, în care oamenii găsesc repede ce caută." },
-  { title: "Încredere", text: "Un design îngrijit, care prezintă afacerea ta profesionist." },
-  { title: "Atenție la detalii", text: "Verificăm fiecare pagină pe telefon, tabletă și desktop." },
-];
+const principles = [
+  [
+    "Pornim de la client",
+    "Ce vrea să afle înainte să sune? Poate fi prețul unei tunsori, meniul zilei sau adresa cabinetului. De aici începe structura site-ului.",
+  ],
+  [
+    "Proiectăm pentru telefon",
+    "Testăm dacă textul se citește ușor, dacă butoanele pot fi atinse cu o singură mână și dacă formularul cere doar informațiile necesare.",
+  ],
+  [
+    "Verificăm împreună",
+    "Vezi proiectul înainte de publicare. Trecem prin pagini, verificăm datele și stabilim cum păstrăm site-ul actualizat după lansare.",
+  ],
+] as const;
 
 function AboutPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="Despre DIGITAL FLOW"
-        title="Digitalul trebuie să lucreze pentru afacerea ta."
-      />
-      <section className="py-16 sm:py-20">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <section className="df-about">
+        <Container className="df-split-inner">
           <div>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              Un site bun nu este doar o carte de vizită. Este locul în care oamenii descoperă ce
-              oferi, capătă încredere și fac următorul pas. Creăm concepte digitale clare, cu
-              atenție la detalii.
+            <Eyebrow>Despre DIGITAL FLOW</Eyebrow>
+            <h1 className="df-large">
+              Un studio pentru afaceri locale<span className="df-dot">.</span>
+            </h1>
+            <p className="df-lead">
+              Suntem un studio independent din România. Ne ocupăm de site, de profilul Google și de
+              promovare, de la prima schiță până la campaniile de după lansare.
             </p>
-            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-8">
-              {aboutStats.map((s) => (
-                <div key={s.label}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-gold text-4xl font-extrabold">{s.value}</dd>
-                  <dd className="mt-1 text-sm text-muted-foreground">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
+            <Link className={btnSecondary} to="/portofoliu">
+              Vezi cele șase concepte <ArrowUpRight size={17} aria-hidden />
+            </Link>
           </div>
-          <SmartImage
-            src={dfPhotos.aboutTeam}
-            alt="Imagine ilustrativă a unui spațiu creativ"
-            className="aspect-[4/3]"
+          <img
+            src="/studio/workspace.webp"
+            width="1000"
+            height="720"
+            alt="Spațiu de lucru luminos cu o masă pentru discuții de proiect"
           />
         </Container>
       </section>
-      <section className="border-t border-border bg-surface py-16 sm:py-20">
+      <section className="df-section">
         <Container>
-          <Eyebrow>Ce ne ghidează</Eyebrow>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {values.map((v) => (
-              <div key={v.title} className="border-t border-border py-6">
-                <h2 className="font-display text-2xl font-medium">{v.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
-              </div>
+          <h2>
+            Cum lucrăm<span className="df-dot">.</span>
+          </h2>
+          <div className="df-principles">
+            {principles.map(([title, text], i) => (
+              <article key={title}>
+                <span>0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
             ))}
           </div>
-          <Link to="/contact" className={btnPrimary + " mt-10"}>
-            Discută un proiect
-          </Link>
         </Container>
       </section>
+      <ProjectCTA />
     </>
   );
 }
