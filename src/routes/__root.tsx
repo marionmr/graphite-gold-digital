@@ -10,7 +10,6 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { StudioMotion } from "../components/site/StudioMotion";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { BottomNav } from "../components/site/BottomNav";
 import { SiteFooter } from "../components/site/SiteFooter";
@@ -218,7 +217,6 @@ function SiteChrome({ children }: { children: ReactNode }) {
         Sari la conținut
       </a>
       <SiteHeader />
-      <StudioMotion />
       <main id="continut" tabIndex={-1} className="flex-1">
         {children}
       </main>
